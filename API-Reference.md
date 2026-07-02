@@ -120,7 +120,7 @@ curl "http://localhost:8080/shows?year=1973&state=CA"
 ]
 ```
 
-Note this is a summary shape — no `sets` included. Fetch the individual show by its ID or date (`GET /shows/{value}`) for the full setlist.
+Note this is a summary shape - no `sets` included. Fetch the individual show by its ID or date (`GET /shows/{value}`) for the full setlist.
 
 ---
 

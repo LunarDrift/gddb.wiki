@@ -2,7 +2,7 @@
 
 ## Overview
 
-deadabase is a REST API for querying Grateful Dead live show data — shows, setlists, songs, venues, and related stats. Currently only available by hosting it locally.
+deadabase is a REST API for querying Grateful Dead live show data - shows, setlists, songs, venues, and related stats. Currently only available by hosting it locally.
 
 ## Base URL
 
@@ -12,7 +12,7 @@ http://localhost:8080
 
 ## Requests
 
-- All endpoints are `GET` only — this API is read-only.
+- All endpoints are `GET` only - this API is read-only.
 - No authentication is required.
 - Query parameters are used for filtering and sorting collection endpoints (`/shows`, `/songs`); path parameters are used for looking up a single resource (`/shows/{value}`, `/songs/{name}`).
 
@@ -23,7 +23,7 @@ http://localhost:8080
 - A resource that can't be found returns `404 Not Found`.
 - Malformed or unsupported query parameters return `400 Bad Request`.
 
-Response shape depends on the endpoint — a single-resource lookup returns an object, a collection endpoint returns an array. See the [API Reference](API-Reference) for the exact shape of each.
+Response shape depends on the endpoint - a single-resource lookup returns an object, a collection endpoint returns an array. See the [API Reference](API-Reference) for the exact shape of each.
 
 ## Example Request
 
