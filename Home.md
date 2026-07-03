@@ -14,7 +14,7 @@ http://localhost:8080
 
 - All endpoints are `GET` only - this API is read-only.
 - No authentication is required.
-- Query parameters are used for filtering and sorting collection endpoints (`/shows`, `/songs`); path parameters are used for looking up a single resource (`/shows/{value}`, `/songs/{name}`).
+- Query parameters are used for filtering and sorting collection endpoints (`/shows`, `/songs`); path parameters are used for looking up a single resource (`/shows/{id}`, `/shows/{date}`, `/songs/{name}`).
 
 ## Responses
 
