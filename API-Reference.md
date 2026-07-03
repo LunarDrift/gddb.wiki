@@ -540,17 +540,15 @@ Returns a filtered/sorted list of songs. Query parameters split into **filters**
 | Parameter | Kind | Description | Example |
 |---|---|---|---|
 | `sort` | directive | Sort order for results (e.g. `most_played`) | `sort=most_played` |
-| `set_name` | filter | Restrict to songs played within a given set | `set_name=encore` |
+| `set_name` | filter | Restrict to songs played within a given set (set_1, set_2, set_3, encore, acoustic, electric) | `set_name=encore` |
 | `venue` | filter | Songs played at a given venue | `venue=dream` |
 | `played_lt` | filter | Songs played fewer than N times | `played_lt=30` |
 
-**Examples**
+
+#### `GET /songs?sort=most_played`
 
 ```bash
-curl "http://localhost:8080/songs?sort=most_played"
-curl "http://localhost:8080/songs?sort=most_played&set_name=encore"
-curl "http://localhost:8080/songs?venue=dream"
-curl "http://localhost:8080/songs?played_lt=30"
+curl 'http://localhost:8080/songs?sort=most_played'
 ```
 
 **Response**
@@ -568,7 +566,121 @@ curl "http://localhost:8080/songs?played_lt=30"
   {
     "song": "Tennessee Jed",
     "times_played": 398
+  },
+  {
+    "song": "New Minglewood Blues",
+    "times_played": 377
+  },
+  ...
+]
+```
+
+#### `GET /songs?sort=most_played&set_name=encore`
+
+```bash
+curl 'http://localhost:8080/songs?sort=most_played&set_name=encore'
+```
+
+**Response**
+
+```json
+[
+  {
+    "song": "U.S. Blues",
+    "times_played": 288
+  },
+  {
+    "song": "Johnny B. Goode",
+    "times_played": 133
+  },
+  {
+    "song": "Brokedown Palace",
+    "times_played": 132
+  },
+  {
+    "song": "One More Saturday Night",
+    "times_played": 124
+  },
+  ...
+]
+```
+
+#### `GET /songs?venue=dream`
+
+```bash
+curl 'http://localhost:8080/songs?venue=dream'
+```
+
+**Response**
+
+```json
+[
+  {
+    "song": "Dark Star > Saint Stephen > The Eleven > Turn On Your Lovelight",
+    "venue": "Dream Bowl",
+    "city": "Vallejo",
+    "state": "CA"
+  },
+  {
+    "song": "Doin' That Rag",
+    "venue": "Dream Bowl",
+    "city": "Vallejo",
+    "state": "CA"
+  },
+  {
+    "song": "Doin' That Rag > Saint Stephen > The Eleven > Turn On Your Lovelight",
+    "venue": "Dream Bowl",
+    "city": "Vallejo",
+    "state": "CA"
+  },
+  {
+    "song": "Dupree's Diamond Blues > Mountains Of The Moon > Dark Star > Cryptical Envelopment > The Other One > Cryptical Envelopment > Death Don't Have No Mercy",
+    "venue": "Dream Bowl",
+    "city": "Vallejo",
+    "state": "CA"
+  },
+  {
+    "song": "Good Morning Little Schoolgirl",
+    "venue": "Dream Bowl",
+    "city": "Vallejo",
+    "state": "CA"
+  },
+  {
+    "song": "Morning Dew",
+    "venue": "Dream Bowl",
+    "city": "Vallejo",
+    "state": "CA"
   }
+]
+```
+
+#### `GET /songs?played_lt=30`
+
+```bash
+curl "http://localhost:8080/songs?played_lt=30"
+```
+
+**Response**
+
+```json
+[
+  {
+    "song": "New Speedway Boogie",
+    "times_played": 28
+  },
+  {
+    "song": "Dark Star > Saint Stephen > The Eleven > Turn On Your Lovelight",
+    "times_played": 28
+  },
+  {
+    "song": "Sunrise",
+    "times_played": 28
+  },
+  {
+    "song": "Chinatown Shuffle",
+    "times_played": 28
+  },
+  ...
 ]
 ```
 
