@@ -153,7 +153,8 @@ Returns a random single show object.
 
 ### `GET /shows`
 
-Returns a filtered list of shows. Some query parameters can be combined - e.g. `/shows?year=&state=`
+Returns a filtered list of shows.
+Note: this is a summary shape - no `sets` included. Fetch the individual show by its ID (`GET /shows/{id}`) for the full setlist.
 
 | Parameter | Type | Description | Example |
 |---|---|---|---|
@@ -165,17 +166,49 @@ Returns a filtered list of shows. Some query parameters can be combined - e.g. `
 | `year` | int | Shows from a given year | `year=1973` |
 | `state` | string | Shows in a given state or country | `state=IL` |
 
-**Examples**
+
+#### `GET /shows?start_date=&end_date=`
 
 ```bash
-curl "http://localhost:8080/shows?start_date=1970-01-01&end_date=1970-01-31"
-curl "http://localhost:8080/shows?song=werewolve"
-curl "http://localhost:8080/shows?set_name=acoustic"
-curl "http://localhost:8080/shows?venue=dream"
-curl "http://localhost:8080/shows?has_notes=true"
-curl "http://localhost:8080/shows?year=1973"
-curl "http://localhost:8080/shows?state=IL"
-curl "http://localhost:8080/shows?year=1973&state=CA"
+curl 'http://localhost:8080/shows?start_date=1970-01-01&end_date=1970-01-31'
+```
+
+**Response**
+
+```json
+[
+  {
+    "show_id": 1704,
+    "date": "1970-01-02",
+    "venue": "Fillmore East",
+    "city": "New York",
+    "state": "NY",
+    "notes": "Dave's Picks Volume 30"
+  },
+  {
+    "show_id": 2252,
+    "date": "1970-01-02",
+    "venue": "Fillmore East",
+    "city": "New York",
+    "state": "NY",
+    "notes": "Dave's Picks Volume 30"
+  },
+  {
+    "show_id": 2253,
+    "date": "1970-01-03",
+    "venue": "Fillmore East",
+    "city": "New York",
+    "state": "NY",
+    "notes": "Dave's Picks Volume 30 bonus tracks"
+  },
+  ...
+]
+```
+
+#### `GET /shows?song=`
+
+```bash
+curl 'http://localhost:8080/shows?song=werewolves'
 ```
 
 **Response**
@@ -191,17 +224,290 @@ curl "http://localhost:8080/shows?year=1973&state=CA"
     "notes": ""
   },
   {
+    "show_id": 1254,
+    "date": "1978-04-21",
+    "venue": "Rupp Arena",
+    "city": "Lexington",
+    "state": "KY",
+    "notes": ""
+  },
+  {
     "show_id": 1252,
     "date": "1978-04-24",
     "venue": "Horton Field House, Illinois State University",
     "city": "Normal",
     "state": "IL",
     "notes": "Dave's Picks Volume 7"
+  },
+  {
+    "show_id": 1251,
+    "date": "1978-05-05",
+    "venue": "Thompson Arena, Dartmouth College",
+    "city": "Hanover",
+    "state": "NH",
+    "notes": ""
+  },
+  ...
+]
+```
+
+### `GET /shows?set_name=`
+
+```bash
+curl 'http://localhost:8080/shows?set_name=acoustic'
+```
+
+**Response**
+
+```json
+[
+  {
+    "show_id": 1961,
+    "date": "1969-12-26",
+    "venue": "McFarlin Auditorium, Southern Methodist University",
+    "city": "Dallas",
+    "state": "TX",
+    "notes": "Dave's Picks Volume 43"
+  },
+  {
+    "show_id": 1011,
+    "date": "1981-05-22",
+    "venue": "Warfield Theatre",
+    "city": "San Francisco",
+    "state": "CA",
+    "notes": "A benefit supporting Nuclear Disarmament. John Kahn on Upright Bass. Phil was absent."
+  },
+  {
+    "show_id": 1055,
+    "date": "1981-10-16",
+    "venue": "Melkweg",
+    "city": "Amsterdam",
+    "state": "Netherlands",
+    "notes": ""
+  },
+  {
+    "show_id": 1044,
+    "date": "1981-12-12",
+    "venue": "Fiesta Hall, County Fairgrounds",
+    "city": "San Mateo",
+    "state": "CA",
+    "notes": "Dance for Disarmament. Acoustic set with Joan Baez. Brent was absent."
+  },
+  {
+    "show_id": 1039,
+    "date": "1981-12-31",
+    "venue": "Oakland Civic Auditorium",
+    "city": "Oakland",
+    "state": "CA",
+    "notes": "The acoustic set started with Joan Baez solo. The songs listed here included the full band."
+  },
+  ...
+]
+```
+
+#### `GET /shows?venue=`
+
+```bash
+curl 'http://localhost:8080/shows?venue=dream'
+```
+
+**Response**
+
+```json
+[
+  {
+    "show_id": 1868,
+    "date": "1969-02-22",
+    "venue": "Dream Bowl",
+    "city": "Vallejo",
+    "state": "CA",
+    "notes": ""
+  },
+  {
+    "show_id": 1869,
+    "date": "1969-02-21",
+    "venue": "Dream Bowl",
+    "city": "Vallejo",
+    "state": "CA",
+    "notes": "This may be the second of two sets"
   }
 ]
 ```
 
-Note this is a summary shape - no `sets` included. Fetch the individual show by its ID or date (`GET /shows/{value}`) for the full setlist.
+#### `GET /shows?has_notes=`
+
+```bash
+curl 'http://localhost:8080/shows?has_notes=true'
+```
+
+**Response**
+
+```json
+[
+  {
+    "show_id": 1869,
+    "date": "1969-02-21",
+    "venue": "Dream Bowl",
+    "city": "Vallejo",
+    "state": "CA",
+    "notes": "This may be the second of two sets"
+  },
+  {
+    "show_id": 1867,
+    "date": "1969-02-27",
+    "venue": "Fillmore West",
+    "city": "San Francisco",
+    "state": "CA",
+    "notes": "Fillmore West 1969: Complete Recordings"
+  },
+  {
+    "show_id": 1866,
+    "date": "1969-02-28",
+    "venue": "Fillmore West",
+    "city": "San Francisco",
+    "state": "CA",
+    "notes": "Fillmore West 1969: Complete Recordings"
+  },
+  ...
+]
+```
+
+#### `/GET /shows?year=`
+
+```bash
+curl 'http://localhost:8080/shows?year=1965'
+```
+
+**Response**
+
+```json
+[
+  {
+    "show_id": 2274,
+    "date": "1965-12-04",
+    "venue": "Big Nig's House",
+    "city": "San Jose",
+    "state": "CA",
+    "notes": "First appearance as The Grateful Dead. San Jose Acid Test."
+  },
+  {
+    "show_id": 2273,
+    "date": "1965-12-10",
+    "venue": "Fillmore Auditorium",
+    "city": "San Francisco",
+    "state": "CA",
+    "notes": "First show as The Grateful Dead. Mime Troupe Benefit."
+  },
+  {
+    "show_id": 2275,
+    "date": "1965-12-11",
+    "venue": "The Big Beat",
+    "city": "Palo Alto",
+    "state": "CA",
+    "notes": "Big Beat Acid Test"
+  },
+  {
+    "show_id": 2276,
+    "date": "1965-12-18",
+    "venue": "Muir Beach Lodge",
+    "city": "Muir Beach",
+    "state": "CA",
+    "notes": "Muir Beach Acid Test"
+  }
+]
+```
+
+#### `GET /shows?state=`
+
+```bash
+curl 'http://localhost:8080/shows?state=NM'
+```
+
+**Response**
+
+```json
+[
+  {
+    "show_id": 1680,
+    "date": "1971-11-17",
+    "venue": "Albuquerque Civic Auditorium",
+    "city": "Albuquerque",
+    "state": "NM",
+    "notes": "Pigpen was absent. Dave's Picks Volume 26."
+  },
+  {
+    "show_id": 1360,
+    "date": "1977-10-07",
+    "venue": "University Arena, University Of New Mexico",
+    "city": "Albuquerque",
+    "state": "NM",
+    "notes": ""
+  },
+  {
+    "show_id": 958,
+    "date": "1982-10-17",
+    "venue": "Downs at Santa Fe",
+    "city": "Santa Fe",
+    "state": "NM",
+    "notes": ""
+  },
+  {
+    "show_id": 871,
+    "date": "1983-09-10",
+    "venue": "Downs at Santa Fe",
+    "city": "Santa Fe",
+    "state": "NM",
+    "notes": ""
+  },
+  {
+    "show_id": 870,
+    "date": "1983-09-11",
+    "venue": "Downs at Santa Fe",
+    "city": "Santa Fe",
+    "state": "NM",
+    "notes": "Dave's Picks Volume 52"
+  }
+]
+```
+
+#### `GET /shows?year=&state=`
+
+```bash
+curl "http://localhost:8080/shows?year=1973&state=CA"
+```
+
+**Response**
+
+```json
+[
+  {
+    "show_id": 1459,
+    "date": "1973-02-09",
+    "venue": "Roscoe Maples Pavilion, Stanford University",
+    "city": "Palo Alto",
+    "state": "CA",
+    "notes": "First preview of the wall of sound"
+  },
+  {
+    "show_id": 1471,
+    "date": "1973-05-20",
+    "venue": "Campus Stadium, UCSB",
+    "city": "Santa Barbara",
+    "state": "CA",
+    "notes": ""
+  },
+  {
+    "show_id": 1470,
+    "date": "1973-05-26",
+    "venue": "Kezar Stadium",
+    "city": "San Francisco",
+    "state": "CA",
+    "notes": ""
+  },
+  ...
+]
+```
+
 
 ---
 
