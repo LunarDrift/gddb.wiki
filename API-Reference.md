@@ -3,32 +3,19 @@
 Base URL: `http://localhost:8080`
 
 All endpoints return JSON and respond to `GET` requests only.
+Songs that segue into each other within a set are represented as a single string joined with ` > `. `footnotes` is keyed by marker when present, empty object otherwise.
 
 ---
 
 ## Shows
 
-### `GET /shows/{value}`
+### `GET /shows/{id}`
 
-Returns a single show. The `{value}` segment is dispatched based on whether it parses as an ID or a date(YYYY-MM-DD):
-
+Returns a single show.
 | Example | Behavior |
 |---|---|
-| `GET /shows/756` | Looks up by show ID |
-| `GET /shows/1995-07-09` | Looks up by date (if not a valid ID) |
+| `curl http://localhost:8080/shows/756` | Search by show ID. |
 
-There's also a dedicated shortcut:
-
-| Endpoint | Description |
-|---|---|
-| `GET /shows/random` | Returns a random show |
-
-**Examples**
-
-```bash
-curl http://localhost:8080/shows/756
-curl http://localhost:8080/shows/random
-```
 
 **Response**
 
@@ -46,13 +33,18 @@ curl http://localhost:8080/shows/random
       "songs": [
         "Dancing In The Street",
         "Dupree's Diamond Blues",
-        "Walkin' Blues"
+        "Walkin' Blues",
+        "Jack-a-Roe",
+        "My Brother Esau",
+        "Stagger Lee",
+        "Let It Grow > Keep Your Day Job"
       ]
     },
     {
       "set_name": "set_2",
       "songs": [
-        "Scarlet Begonias > Fire On The Mountain"
+        "Scarlet Begonias > Fire On The Mountain",
+        "Playing In The Band > Uncle John's Band > drums > space > Dear Mr. Fantasy > Going Down The Road Feeling Bad > Good Lovin'"
       ]
     },
     {
@@ -66,19 +58,109 @@ curl http://localhost:8080/shows/random
 }
 ```
 
-Songs that segue into each other within a set are represented as a single string joined with ` > `. `footnotes` is keyed by marker when present, empty object otherwise.
+### `GET /shows/{date}`
+
+Returns a list of show results. Some dates have multiple shows (Early/Late shows).
+
+| Example | Description |
+|---|---|
+| `curl http://localhost:8080/shows/1968-06-14` | Search by date. YYYY-MM-DD |
+
+
+**Response**
+
+```json
+[
+  {
+    "show_id": 2051,
+    "date": "1968-06-14",
+    "venue": "Fillmore East",
+    "city": "New York",
+    "state": "NY",
+    "notes": "",
+    "sets": [
+      {
+        "set_name": "set_1",
+        "songs": [
+          "Morning Dew",
+          "Cryptical Envelopment > The Other One > Cryptical Envelopment > New Potato Caboose"
+        ]
+      }
+    ],
+    "footnotes": {}
+  },
+  {
+    "show_id": 2244,
+    "date": "1968-06-14",
+    "venue": "Fillmore East",
+    "city": "New York",
+    "state": "NY",
+    "notes": "",
+    "sets": [
+      {
+        "set_name": "set_1",
+        "songs": [
+          "Feedback > The Eleven > Saint Stephen",
+          "Alligator > Turn On Your Lovelight > Caution (Do Not Stop On Tracks) > drums > Caution (Do Not Stop On Tracks) > Feedback"
+        ]
+      }
+    ],
+    "footnotes": {}
+  }
+]
+```
+
+### `GET /shows/random`
+
+Returns a random single show object.
+
+| Example | Description |
+|---|---|
+| `curl http://localhost:8080/shows/random` | Returns a random show. |
+
+
+**Response**
+
+```json
+{
+  "show_id": 957,
+  "date": "1982-11-26",
+  "venue": "Bob Marley Performing Arts Center",
+  "city": "Montego Bay",
+  "state": "Jamaica",
+  "notes": "Jamaica World Music Festival - 4:30 to 7:00 AM - often labeled as 11/25",
+  "sets": [
+    {
+      "set_name": "set_1",
+      "songs": [
+        "Sugaree > New Minglewood Blues",
+        "Loser",
+        "Man Smart (Woman Smarter)",
+        "Althea > Let It Grow"
+      ]
+    },
+    {
+      "set_name": "set_2",
+      "songs": [
+        "Samson And Delilah",
+        "Scarlet Begonias > Fire On The Mountain > drums > space > Throwing Stones > Not Fade Away > Black Peter > Good Lovin'"
+      ]
+    }
+  ],
+  "footnotes": {}
+}
+```
 
 ### `GET /shows`
 
-Returns a filtered list of shows. Query parameters can be combined.
+Returns a filtered list of shows. Some query parameters can be combined - e.g. `/shows?year=&state=`
 
 | Parameter | Type | Description | Example |
 |---|---|---|---|
-| `date` | string | Exact show date | `date=1995-07-09` |
 | `start_date` / `end_date` | string | Shows within a date range | `start_date=1970-01-01&end_date=1970-01-31` |
-| `song` | string | Shows where this song was played | `song=werewolve` |
+| `song` | string | Shows where this song was played | `song=althea` |
 | `set_name` | string | Shows containing a given set (e.g. acoustic, encore) | `set_name=acoustic` |
-| `venue` | string | Shows at a venue matching this name | `venue=dream` |
+| `venue` | string | Shows at a venue matching this name | `venue=fillmore` |
 | `has_notes` | bool | Shows that have notes attached | `has_notes=true` |
 | `year` | int | Shows from a given year | `year=1973` |
 | `state` | string | Shows in a given state or country | `state=IL` |
@@ -86,7 +168,6 @@ Returns a filtered list of shows. Query parameters can be combined.
 **Examples**
 
 ```bash
-curl "http://localhost:8080/shows?date=1995-07-09"
 curl "http://localhost:8080/shows?start_date=1970-01-01&end_date=1970-01-31"
 curl "http://localhost:8080/shows?song=werewolve"
 curl "http://localhost:8080/shows?set_name=acoustic"
