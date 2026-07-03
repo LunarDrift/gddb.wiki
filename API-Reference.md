@@ -3,7 +3,7 @@
 Base URL: `http://localhost:8080`
 
 All endpoints return JSON and respond to `GET` requests only.
-Songs that segue into each other within a set are represented as a single string joined with ` > `. `footnotes` is keyed by marker when present, empty object otherwise.
+Songs that segue into each other within a set are represented as a single string joined with ` > `. `footnotes` is keyed by marker when present, empty object otherwise. 
 
 ---
 
@@ -711,6 +711,12 @@ curl http://localhost:8080/stats/songs-per-city
     "city": "Oakland",
     "state_or_country": "CA",
     "unique_song_count": 438
-  }
+  },
+  {
+    "city": "New York",
+    "state_or_country": "NY",
+    "unique_song_count": 435
+  },
+  ...
 ]
 ```
