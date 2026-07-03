@@ -58,6 +58,8 @@ Returns a single show.
 }
 ```
 
+---
+
 ### `GET /shows/{date}`
 
 Returns a list of show results. Some dates have multiple shows (Early/Late shows).
@@ -110,6 +112,8 @@ Returns a list of show results. Some dates have multiple shows (Early/Late shows
 ]
 ```
 
+---
+
 ### `GET /shows/random`
 
 Returns a random single show object.
@@ -151,6 +155,8 @@ Returns a random single show object.
 }
 ```
 
+---
+
 ### `GET /shows`
 
 Returns a filtered list of shows.
@@ -166,6 +172,7 @@ Note: this is a summary shape - no `sets` included. Fetch the individual show by
 | `year` | int | Shows from a given year | `year=1973` |
 | `state` | string | Shows in a given state or country | `state=IL` |
 
+---
 
 #### `GET /shows?start_date=&end_date=`
 
@@ -204,6 +211,8 @@ curl 'http://localhost:8080/shows?start_date=1970-01-01&end_date=1970-01-31'
   ...
 ]
 ```
+
+---
 
 #### `GET /shows?song=`
 
@@ -250,6 +259,8 @@ curl 'http://localhost:8080/shows?song=werewolves'
   ...
 ]
 ```
+
+---
 
 ### `GET /shows?set_name=`
 
@@ -305,6 +316,8 @@ curl 'http://localhost:8080/shows?set_name=acoustic'
 ]
 ```
 
+---
+
 #### `GET /shows?venue=`
 
 ```bash
@@ -333,6 +346,8 @@ curl 'http://localhost:8080/shows?venue=dream'
   }
 ]
 ```
+
+---
 
 #### `GET /shows?has_notes=`
 
@@ -371,6 +386,8 @@ curl 'http://localhost:8080/shows?has_notes=true'
   ...
 ]
 ```
+
+---
 
 #### `/GET /shows?year=`
 
@@ -416,6 +433,8 @@ curl 'http://localhost:8080/shows?year=1965'
   }
 ]
 ```
+
+---
 
 #### `GET /shows?state=`
 
@@ -469,6 +488,8 @@ curl 'http://localhost:8080/shows?state=NM'
   }
 ]
 ```
+
+---
 
 #### `GET /shows?year=&state=`
 
@@ -533,6 +554,8 @@ curl http://localhost:8080/songs/althea
 }
 ```
 
+---
+
 ### `GET /songs`
 
 Returns a filtered/sorted list of songs. Query parameters split into **filters** (narrow the result set) and **directives** (change how results are sorted).
@@ -544,6 +567,8 @@ Returns a filtered/sorted list of songs. Query parameters split into **filters**
 | `venue` | filter | Songs played at a given venue | `venue=dream` |
 | `played_lt` | filter | Songs played fewer than N times | `played_lt=30` |
 
+
+---
 
 #### `GET /songs?sort=most_played`
 
@@ -575,6 +600,8 @@ curl 'http://localhost:8080/songs?sort=most_played'
 ]
 ```
 
+---
+
 #### `GET /songs?sort=most_played&set_name=encore`
 
 ```bash
@@ -604,6 +631,8 @@ curl 'http://localhost:8080/songs?sort=most_played&set_name=encore'
   ...
 ]
 ```
+
+---
 
 #### `GET /songs?venue=dream`
 
@@ -653,6 +682,8 @@ curl 'http://localhost:8080/songs?venue=dream'
   }
 ]
 ```
+
+---
 
 #### `GET /songs?played_lt=30`
 
