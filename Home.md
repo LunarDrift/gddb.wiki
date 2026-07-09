@@ -2,7 +2,7 @@
 
 ## Overview
 
-deadabase is a REST API for querying Grateful Dead live show data - shows, setlists, songs, venues, and related stats. Currently only available by hosting it locally.
+deadabase is a REST API for querying Grateful Dead live show data - shows, setlists, songs, venues, and related stats.
 
 ## Base URL
 https://deadabase.onrender.com
