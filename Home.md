@@ -25,7 +25,7 @@ Response shape depends on the endpoint - a single-resource lookup returns an obj
 ## Example Request
 
 ```bash
-curl http://localhost:8080/shows/756
+curl https://deadabase.onrender.com/shows/756
 ```
 
 **Example Response**
