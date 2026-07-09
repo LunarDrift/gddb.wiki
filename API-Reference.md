@@ -168,9 +168,9 @@ Note: this is a summary shape - no `sets` included. Fetch the individual show by
 | `song` | string | Shows where this song was played | `song=althea` |
 | `set_name` | string | Shows containing a given set (e.g. acoustic, encore) | `set_name=acoustic` |
 | `venue` | string | Shows at a venue matching this name | `venue=fillmore` |
-| `has_notes` | bool | Shows that have notes attached | `has_notes=true` |
+| `has_notes` | bool | Shows that have notes attached | `has_notes=true` `has_notes=false`|
 | `year` | int | Shows from a given year | `year=1973` |
-| `location` | string | Shows in a given state or country. States should be standard 2 letter abbreviations. **Case-sensitive** | `location=IL`  `location=England`|
+| `location` | string | Shows in a given state or country. States should be standard 2 letter abbreviations. **Case-insensitive** | `location=NY`  `location=england`|
 
 ---
 
@@ -494,7 +494,7 @@ curl 'http://localhost:8080/shows?location=NM'
 #### `GET /shows?year=&location=`
 
 ```bash
-curl "http://localhost:8080/shows?year=1972&location=Denmark"
+curl "http://localhost:8080/shows?year=1972&location=denmark"
 ```
 
 **Response**
