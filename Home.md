@@ -39,7 +39,7 @@ curl http://localhost:8080/shows/756
   "date": "1985-07-01",
   "venue": "Merriweather Post Pavilion",
   "city": "Columbia",
-  "state": "MD",
+  "location": "MD",
   "notes": "",
   "sets": [
     {

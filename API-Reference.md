@@ -25,7 +25,7 @@ Returns a single show.
   "date": "1985-07-01",
   "venue": "Merriweather Post Pavilion",
   "city": "Columbia",
-  "state": "MD",
+  "location": "MD",
   "notes": "",
   "sets": [
     {
@@ -78,7 +78,7 @@ Returns a list of show results. Some dates have multiple shows (Early/Late shows
     "date": "1968-06-14",
     "venue": "Fillmore East",
     "city": "New York",
-    "state": "NY",
+    "location": "NY",
     "notes": "",
     "sets": [
       {
@@ -96,7 +96,7 @@ Returns a list of show results. Some dates have multiple shows (Early/Late shows
     "date": "1968-06-14",
     "venue": "Fillmore East",
     "city": "New York",
-    "state": "NY",
+    "location": "NY",
     "notes": "",
     "sets": [
       {
@@ -131,7 +131,7 @@ Returns a random single show object.
   "date": "1982-11-26",
   "venue": "Bob Marley Performing Arts Center",
   "city": "Montego Bay",
-  "state": "Jamaica",
+  "location": "Jamaica",
   "notes": "Jamaica World Music Festival - 4:30 to 7:00 AM - often labeled as 11/25",
   "sets": [
     {
@@ -170,7 +170,7 @@ Note: this is a summary shape - no `sets` included. Fetch the individual show by
 | `venue` | string | Shows at a venue matching this name | `venue=fillmore` |
 | `has_notes` | bool | Shows that have notes attached | `has_notes=true` |
 | `year` | int | Shows from a given year | `year=1973` |
-| `state` | string | Shows in a given state or country | `state=IL` |
+| `location` | string | Shows in a given state or country. States should be standard 2 letter abbreviations. **Case-sensitive** | `location=IL`  `location=England`|
 
 ---
 
@@ -189,7 +189,7 @@ curl 'http://localhost:8080/shows?start_date=1970-01-01&end_date=1970-01-31'
     "date": "1970-01-02",
     "venue": "Fillmore East",
     "city": "New York",
-    "state": "NY",
+    "location": "NY",
     "notes": "Dave's Picks Volume 30"
   },
   {
@@ -197,7 +197,7 @@ curl 'http://localhost:8080/shows?start_date=1970-01-01&end_date=1970-01-31'
     "date": "1970-01-02",
     "venue": "Fillmore East",
     "city": "New York",
-    "state": "NY",
+    "location": "NY",
     "notes": "Dave's Picks Volume 30"
   },
   {
@@ -205,7 +205,7 @@ curl 'http://localhost:8080/shows?start_date=1970-01-01&end_date=1970-01-31'
     "date": "1970-01-03",
     "venue": "Fillmore East",
     "city": "New York",
-    "state": "NY",
+    "location": "NY",
     "notes": "Dave's Picks Volume 30 bonus tracks"
   },
   ...
@@ -229,7 +229,7 @@ curl 'http://localhost:8080/shows?song=werewolves'
     "date": "1978-04-19",
     "venue": "Veterans Memorial Auditorium",
     "city": "Columbus",
-    "state": "OH",
+    "location": "OH",
     "notes": ""
   },
   {
@@ -237,7 +237,7 @@ curl 'http://localhost:8080/shows?song=werewolves'
     "date": "1978-04-21",
     "venue": "Rupp Arena",
     "city": "Lexington",
-    "state": "KY",
+    "location": "KY",
     "notes": ""
   },
   {
@@ -245,7 +245,7 @@ curl 'http://localhost:8080/shows?song=werewolves'
     "date": "1978-04-24",
     "venue": "Horton Field House, Illinois State University",
     "city": "Normal",
-    "state": "IL",
+    "location": "IL",
     "notes": "Dave's Picks Volume 7"
   },
   {
@@ -253,7 +253,7 @@ curl 'http://localhost:8080/shows?song=werewolves'
     "date": "1978-05-05",
     "venue": "Thompson Arena, Dartmouth College",
     "city": "Hanover",
-    "state": "NH",
+    "location": "NH",
     "notes": ""
   },
   ...
@@ -277,7 +277,7 @@ curl 'http://localhost:8080/shows?set_name=acoustic'
     "date": "1969-12-26",
     "venue": "McFarlin Auditorium, Southern Methodist University",
     "city": "Dallas",
-    "state": "TX",
+    "location": "TX",
     "notes": "Dave's Picks Volume 43"
   },
   {
@@ -285,7 +285,7 @@ curl 'http://localhost:8080/shows?set_name=acoustic'
     "date": "1981-05-22",
     "venue": "Warfield Theatre",
     "city": "San Francisco",
-    "state": "CA",
+    "location": "CA",
     "notes": "A benefit supporting Nuclear Disarmament. John Kahn on Upright Bass. Phil was absent."
   },
   {
@@ -293,7 +293,7 @@ curl 'http://localhost:8080/shows?set_name=acoustic'
     "date": "1981-10-16",
     "venue": "Melkweg",
     "city": "Amsterdam",
-    "state": "Netherlands",
+    "location": "Netherlands",
     "notes": ""
   },
   {
@@ -301,7 +301,7 @@ curl 'http://localhost:8080/shows?set_name=acoustic'
     "date": "1981-12-12",
     "venue": "Fiesta Hall, County Fairgrounds",
     "city": "San Mateo",
-    "state": "CA",
+    "location": "CA",
     "notes": "Dance for Disarmament. Acoustic set with Joan Baez. Brent was absent."
   },
   {
@@ -309,7 +309,7 @@ curl 'http://localhost:8080/shows?set_name=acoustic'
     "date": "1981-12-31",
     "venue": "Oakland Civic Auditorium",
     "city": "Oakland",
-    "state": "CA",
+    "location": "CA",
     "notes": "The acoustic set started with Joan Baez solo. The songs listed here included the full band."
   },
   ...
@@ -333,7 +333,7 @@ curl 'http://localhost:8080/shows?venue=dream'
     "date": "1969-02-22",
     "venue": "Dream Bowl",
     "city": "Vallejo",
-    "state": "CA",
+    "location": "CA",
     "notes": ""
   },
   {
@@ -341,7 +341,7 @@ curl 'http://localhost:8080/shows?venue=dream'
     "date": "1969-02-21",
     "venue": "Dream Bowl",
     "city": "Vallejo",
-    "state": "CA",
+    "location": "CA",
     "notes": "This may be the second of two sets"
   }
 ]
@@ -364,7 +364,7 @@ curl 'http://localhost:8080/shows?has_notes=true'
     "date": "1969-02-21",
     "venue": "Dream Bowl",
     "city": "Vallejo",
-    "state": "CA",
+    "location": "CA",
     "notes": "This may be the second of two sets"
   },
   {
@@ -372,7 +372,7 @@ curl 'http://localhost:8080/shows?has_notes=true'
     "date": "1969-02-27",
     "venue": "Fillmore West",
     "city": "San Francisco",
-    "state": "CA",
+    "location": "CA",
     "notes": "Fillmore West 1969: Complete Recordings"
   },
   {
@@ -380,7 +380,7 @@ curl 'http://localhost:8080/shows?has_notes=true'
     "date": "1969-02-28",
     "venue": "Fillmore West",
     "city": "San Francisco",
-    "state": "CA",
+    "location": "CA",
     "notes": "Fillmore West 1969: Complete Recordings"
   },
   ...
@@ -404,7 +404,7 @@ curl 'http://localhost:8080/shows?year=1965'
     "date": "1965-12-04",
     "venue": "Big Nig's House",
     "city": "San Jose",
-    "state": "CA",
+    "location": "CA",
     "notes": "First appearance as The Grateful Dead. San Jose Acid Test."
   },
   {
@@ -412,7 +412,7 @@ curl 'http://localhost:8080/shows?year=1965'
     "date": "1965-12-10",
     "venue": "Fillmore Auditorium",
     "city": "San Francisco",
-    "state": "CA",
+    "location": "CA",
     "notes": "First show as The Grateful Dead. Mime Troupe Benefit."
   },
   {
@@ -420,7 +420,7 @@ curl 'http://localhost:8080/shows?year=1965'
     "date": "1965-12-11",
     "venue": "The Big Beat",
     "city": "Palo Alto",
-    "state": "CA",
+    "location": "CA",
     "notes": "Big Beat Acid Test"
   },
   {
@@ -428,7 +428,7 @@ curl 'http://localhost:8080/shows?year=1965'
     "date": "1965-12-18",
     "venue": "Muir Beach Lodge",
     "city": "Muir Beach",
-    "state": "CA",
+    "location": "CA",
     "notes": "Muir Beach Acid Test"
   }
 ]
@@ -436,10 +436,10 @@ curl 'http://localhost:8080/shows?year=1965'
 
 ---
 
-#### `GET /shows?state=`
+#### `GET /shows?location=`
 
 ```bash
-curl 'http://localhost:8080/shows?state=NM'
+curl 'http://localhost:8080/shows?location=NM'
 ```
 
 **Response**
@@ -451,7 +451,7 @@ curl 'http://localhost:8080/shows?state=NM'
     "date": "1971-11-17",
     "venue": "Albuquerque Civic Auditorium",
     "city": "Albuquerque",
-    "state": "NM",
+    "location": "NM",
     "notes": "Pigpen was absent. Dave's Picks Volume 26."
   },
   {
@@ -459,7 +459,7 @@ curl 'http://localhost:8080/shows?state=NM'
     "date": "1977-10-07",
     "venue": "University Arena, University Of New Mexico",
     "city": "Albuquerque",
-    "state": "NM",
+    "location": "NM",
     "notes": ""
   },
   {
@@ -467,7 +467,7 @@ curl 'http://localhost:8080/shows?state=NM'
     "date": "1982-10-17",
     "venue": "Downs at Santa Fe",
     "city": "Santa Fe",
-    "state": "NM",
+    "location": "NM",
     "notes": ""
   },
   {
@@ -475,7 +475,7 @@ curl 'http://localhost:8080/shows?state=NM'
     "date": "1983-09-10",
     "venue": "Downs at Santa Fe",
     "city": "Santa Fe",
-    "state": "NM",
+    "location": "NM",
     "notes": ""
   },
   {
@@ -483,7 +483,7 @@ curl 'http://localhost:8080/shows?state=NM'
     "date": "1983-09-11",
     "venue": "Downs at Santa Fe",
     "city": "Santa Fe",
-    "state": "NM",
+    "location": "NM",
     "notes": "Dave's Picks Volume 52"
   }
 ]
@@ -491,10 +491,10 @@ curl 'http://localhost:8080/shows?state=NM'
 
 ---
 
-#### `GET /shows?year=&state=`
+#### `GET /shows?year=&location=`
 
 ```bash
-curl "http://localhost:8080/shows?year=1973&state=CA"
+curl "http://localhost:8080/shows?year=1972&location=Denmark"
 ```
 
 **Response**
@@ -502,30 +502,29 @@ curl "http://localhost:8080/shows?year=1973&state=CA"
 ```json
 [
   {
-    "show_id": 1459,
-    "date": "1973-02-09",
-    "venue": "Roscoe Maples Pavilion, Stanford University",
-    "city": "Palo Alto",
-    "state": "CA",
-    "notes": "First preview of the wall of sound"
-  },
-  {
-    "show_id": 1471,
-    "date": "1973-05-20",
-    "venue": "Campus Stadium, UCSB",
-    "city": "Santa Barbara",
-    "state": "CA",
+    "show_id": 1539,
+    "date": "1972-04-14",
+    "venue": "Tivoli Concert Hall",
+    "city": "Copenhagen",
+    "location": "Denmark",
     "notes": ""
   },
   {
-    "show_id": 1470,
-    "date": "1973-05-26",
-    "venue": "Kezar Stadium",
-    "city": "San Francisco",
-    "state": "CA",
+    "show_id": 1538,
+    "date": "1972-04-16",
+    "venue": "Aarhus University",
+    "city": "Aarhus",
+    "location": "Denmark",
     "notes": ""
   },
-  ...
+  {
+    "show_id": 1537,
+    "date": "1972-04-17",
+    "venue": "Tivoli Concert Hall",
+    "city": "Copenhagen",
+    "location": "Denmark",
+    "notes": ""
+  }
 ]
 ```
 
@@ -648,37 +647,37 @@ curl 'http://localhost:8080/songs?venue=dream'
     "song": "Dark Star > Saint Stephen > The Eleven > Turn On Your Lovelight",
     "venue": "Dream Bowl",
     "city": "Vallejo",
-    "state": "CA"
+    "location": "CA"
   },
   {
     "song": "Doin' That Rag",
     "venue": "Dream Bowl",
     "city": "Vallejo",
-    "state": "CA"
+    "location": "CA"
   },
   {
     "song": "Doin' That Rag > Saint Stephen > The Eleven > Turn On Your Lovelight",
     "venue": "Dream Bowl",
     "city": "Vallejo",
-    "state": "CA"
+    "location": "CA"
   },
   {
     "song": "Dupree's Diamond Blues > Mountains Of The Moon > Dark Star > Cryptical Envelopment > The Other One > Cryptical Envelopment > Death Don't Have No Mercy",
     "venue": "Dream Bowl",
     "city": "Vallejo",
-    "state": "CA"
+    "location": "CA"
   },
   {
     "song": "Good Morning Little Schoolgirl",
     "venue": "Dream Bowl",
     "city": "Vallejo",
-    "state": "CA"
+    "location": "CA"
   },
   {
     "song": "Morning Dew",
     "venue": "Dream Bowl",
     "city": "Vallejo",
-    "state": "CA"
+    "location": "CA"
   }
 ]
 ```
@@ -735,17 +734,17 @@ curl http://localhost:8080/stats/songs-per-city
 [
   {
     "city": "San Francisco",
-    "state_or_country": "CA",
+    "location": "CA",
     "unique_song_count": 531
   },
   {
     "city": "Oakland",
-    "state_or_country": "CA",
+    "location": "CA",
     "unique_song_count": 438
   },
   {
     "city": "New York",
-    "state_or_country": "NY",
+    "location": "NY",
     "unique_song_count": 435
   },
   ...
