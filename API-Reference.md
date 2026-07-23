@@ -1,6 +1,8 @@
 # deadabase API Reference
 
-Base URL: https://deadabase.onrender.com
+**Base URL**: https://deadabase.onrender.com
+
+Replace the example `localhost:8080` with the base URL unless you've cloned the repo and are hosting the API server locally.
 
 All endpoints return JSON and respond to `GET` requests only.
 Songs that segue into each other within a set are represented as a single string joined with ` > `. `footnotes` is keyed by marker when present, empty object otherwise. 
@@ -168,9 +170,10 @@ Note: this is a summary shape - no `sets` included. Fetch the individual show by
 | `song` | string | Shows where this song was played | `song=althea` |
 | `set_name` | string | Shows containing a given set (e.g. acoustic, encore) | `set_name=acoustic` |
 | `venue` | string | Shows at a venue matching this name | `venue=fillmore` |
-| `has_notes` | bool | Shows that have notes attached | `has_notes=true` `has_notes=false`|
+| `has_notes` | bool | Shows that have notes attached | `has_notes=true` `has_notes=false` |
 | `year` | int | Shows from a given year | `year=1973` |
 | `location` | string | Shows in a given state or country. States should be standard 2 letter abbreviations. **Case-insensitive** | `location=NY`  `location=england`|
+| `city` | string | Shows from a given city | `city=reno` |
 
 ---
 
@@ -527,7 +530,34 @@ curl "http://localhost:8080/shows?year=1972&location=denmark"
   }
 ]
 ```
+#### `GET /shows?city=`
 
+```bash
+curl "http://localhost:8080/city=reno"
+```
+
+**Response**
+
+```json
+[
+  {
+    "show_id": 1422,
+    "date": "1974-05-12",
+    "venue": "Mackay Stadium, University Of Nevada",
+    "city": "Reno",
+    "location": "NV",
+    "notes": ""
+  },
+  {
+    "show_id": 928,
+    "date": "1982-03-13",
+    "venue": "Centennial Coliseum",
+    "city": "Reno",
+    "location": "NV",
+    "notes": ""
+  }
+]
+```
 
 ---
 
