@@ -2,7 +2,7 @@
 
 ~~**Base URL**: https://deadabase.onrender.com~~
 
-~~Replace the example `localhost:8080` with the base URL unless you've cloned the repo and are hosting the API server locally.~~
+~~Replace the example `localhost:8080` with the base URL~~ unless you've cloned the repo and are hosting the API server locally.
 
 Only available via local hosting, sorry!
 
