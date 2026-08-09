@@ -1,8 +1,10 @@
 # deadabase API Reference
 
-**Base URL**: https://deadabase.onrender.com
+~~**Base URL**: https://deadabase.onrender.com~~
 
-Replace the example `localhost:8080` with the base URL unless you've cloned the repo and are hosting the API server locally.
+~~Replace the example `localhost:8080` with the base URL unless you've cloned the repo and are hosting the API server locally.~~
+
+Only available via local hosting, sorry!
 
 All endpoints return JSON and respond to `GET` requests only.
 Songs that segue into each other within a set are represented as a single string joined with ` > `. `footnotes` is keyed by marker when present, empty object otherwise. 
