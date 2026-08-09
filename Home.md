@@ -4,9 +4,6 @@
 
 deadabase is a REST API for querying Grateful Dead live show data - shows, setlists, songs, venues, and related stats.
 
-## Base URL
-https://deadabase.onrender.com
-
 ## Requests
 
 - All endpoints are `GET` only - this API is read-only.
@@ -25,7 +22,7 @@ Response shape depends on the endpoint - a single-resource lookup returns an obj
 ## Example Request
 
 ```bash
-curl https://deadabase.onrender.com/shows/756
+curl localhost:8080/shows/756
 ```
 
 **Example Response**
