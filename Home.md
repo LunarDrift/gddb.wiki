@@ -19,7 +19,7 @@ deadabase is a REST API for querying Grateful Dead live show data - shows, setli
 
 Response shape depends on the endpoint - a single-resource lookup returns an object, a collection endpoint returns an array. See the [API Reference](API-Reference) for the exact shape of each.
 
-## Example Request
+## Example Single Show Request
 
 ```bash
 curl localhost:8080/shows/756
@@ -45,6 +45,48 @@ curl localhost:8080/shows/756
     }
   ],
   "footnotes": {}
+}
+```
+
+## Example Paginated Request
+
+```bash
+curl localhost:8080/shows?song=althea
+```
+
+**Example Response**
+
+```json
+{
+  "count": 271,
+  "next": "/shows?limit=3&offset=6&song=althea",
+  "previous": "/shows?limit=3&offset=0&song=althea",
+  "results": [
+    {
+      "show_id": 1199,
+      "date": "1979-08-13",
+      "venue": "McNichols Sports Arena",
+      "city": "Denver",
+      "location": "CO",
+      "notes": ""
+    },
+    {
+      "show_id": 1197,
+      "date": "1979-08-31",
+      "venue": "Glens Falls Civic Center",
+      "city": "Glens Falls",
+      "location": "NY",
+      "notes": ""
+    },
+    {
+      "show_id": 1192,
+      "date": "1979-09-06",
+      "venue": "Madison Square Garden",
+      "city": "New York",
+      "location": "NY",
+      "notes": ""
+    }
+  ]
 }
 ```
 
