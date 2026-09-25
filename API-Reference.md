@@ -608,32 +608,37 @@ curl localhost:8080/shows?year=1972&location=denmark
 **Response**
 
 ```json
-[
-  {
-    "show_id": 1539,
-    "date": "1972-04-14",
-    "venue": "Tivoli Concert Hall",
-    "city": "Copenhagen",
-    "location": "Denmark",
-    "notes": ""
-  },
-  {
-    "show_id": 1538,
-    "date": "1972-04-16",
-    "venue": "Aarhus University",
-    "city": "Aarhus",
-    "location": "Denmark",
-    "notes": ""
-  },
-  {
-    "show_id": 1537,
-    "date": "1972-04-17",
-    "venue": "Tivoli Concert Hall",
-    "city": "Copenhagen",
-    "location": "Denmark",
-    "notes": ""
-  }
-]
+{
+  "count": 3,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "show_id": 1539,
+      "date": "1972-04-14",
+      "venue": "Tivoli Concert Hall",
+      "city": "Copenhagen",
+      "location": "Denmark",
+      "notes": ""
+    },
+    {
+      "show_id": 1538,
+      "date": "1972-04-16",
+      "venue": "Aarhus University",
+      "city": "Aarhus",
+      "location": "Denmark",
+      "notes": ""
+    },
+    {
+      "show_id": 1537,
+      "date": "1972-04-17",
+      "venue": "Tivoli Concert Hall",
+      "city": "Copenhagen",
+      "location": "Denmark",
+      "notes": ""
+    }
+  ]
+}
 ```
 #### `GET /shows?city=`
 
