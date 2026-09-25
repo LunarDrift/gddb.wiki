@@ -182,39 +182,59 @@ Note: this is a summary shape - no `sets` included. Fetch the individual show by
 #### `GET /shows?start_date=&end_date=`
 
 ```bash
-curl 'http://localhost:8080/shows?start_date=1970-01-01&end_date=1970-01-31'
+curl 'http://localhost:8080/shows?start_date=1970-01-01&end_date=1970-12-31'
 ```
 
 **Response**
 
 ```json
-[
-  {
-    "show_id": 1704,
-    "date": "1970-01-02",
-    "venue": "Fillmore East",
-    "city": "New York",
-    "location": "NY",
-    "notes": "Dave's Picks Volume 30"
-  },
-  {
-    "show_id": 2252,
-    "date": "1970-01-02",
-    "venue": "Fillmore East",
-    "city": "New York",
-    "location": "NY",
-    "notes": "Dave's Picks Volume 30"
-  },
-  {
-    "show_id": 2253,
-    "date": "1970-01-03",
-    "venue": "Fillmore East",
-    "city": "New York",
-    "location": "NY",
-    "notes": "Dave's Picks Volume 30 bonus tracks"
-  },
-  ...
-]
+{
+  "count": 140,
+  "next": "/shows?end_date=1970-12-31&limit=5&offset=5&start_date=1970-01-01",
+  "previous": null,
+  "results": [
+    {
+      "show_id": 1704,
+      "date": "1970-01-02",
+      "venue": "Fillmore East",
+      "city": "New York",
+      "location": "NY",
+      "notes": "Dave's Picks Volume 30"
+    },
+    {
+      "show_id": 2252,
+      "date": "1970-01-02",
+      "venue": "Fillmore East",
+      "city": "New York",
+      "location": "NY",
+      "notes": "Dave's Picks Volume 30"
+    },
+    {
+      "show_id": 1703,
+      "date": "1970-01-03",
+      "venue": "Fillmore East",
+      "city": "New York",
+      "location": "NY",
+      "notes": "Dave's Picks Volume 30 bonus tracks"
+    },
+    {
+      "show_id": 2253,
+      "date": "1970-01-03",
+      "venue": "Fillmore East",
+      "city": "New York",
+      "location": "NY",
+      "notes": "Dave's Picks Volume 30 bonus tracks"
+    },
+    {
+      "show_id": 1702,
+      "date": "1970-01-10",
+      "venue": "Golden Hall, Community Concourse",
+      "city": "San Diego",
+      "location": "CA",
+      "notes": ""
+    }
+  ]
+}
 ```
 
 ---
@@ -228,41 +248,53 @@ curl 'http://localhost:8080/shows?song=werewolves'
 **Response**
 
 ```json
-[
-  {
-    "show_id": 1255,
-    "date": "1978-04-19",
-    "venue": "Veterans Memorial Auditorium",
-    "city": "Columbus",
-    "location": "OH",
-    "notes": ""
-  },
-  {
-    "show_id": 1254,
-    "date": "1978-04-21",
-    "venue": "Rupp Arena",
-    "city": "Lexington",
-    "location": "KY",
-    "notes": ""
-  },
-  {
-    "show_id": 1252,
-    "date": "1978-04-24",
-    "venue": "Horton Field House, Illinois State University",
-    "city": "Normal",
-    "location": "IL",
-    "notes": "Dave's Picks Volume 7"
-  },
-  {
-    "show_id": 1251,
-    "date": "1978-05-05",
-    "venue": "Thompson Arena, Dartmouth College",
-    "city": "Hanover",
-    "location": "NH",
-    "notes": ""
-  },
-  ...
-]
+{
+  "count": 12,
+  "next": "/shows?limit=5&offset=5&song=werewolves",
+  "previous": null,
+  "results": [
+    {
+      "show_id": 1255,
+      "date": "1978-04-19",
+      "venue": "Veterans Memorial Auditorium",
+      "city": "Columbus",
+      "location": "OH",
+      "notes": ""
+    },
+    {
+      "show_id": 1254,
+      "date": "1978-04-21",
+      "venue": "Rupp Arena",
+      "city": "Lexington",
+      "location": "KY",
+      "notes": ""
+    },
+    {
+      "show_id": 1252,
+      "date": "1978-04-24",
+      "venue": "Horton Field House, Illinois State University",
+      "city": "Normal",
+      "location": "IL",
+      "notes": "Dave's Picks Volume 7"
+    },
+    {
+      "show_id": 1251,
+      "date": "1978-05-05",
+      "venue": "Thompson Arena, Dartmouth College",
+      "city": "Hanover",
+      "location": "NH",
+      "notes": ""
+    },
+    {
+      "show_id": 1248,
+      "date": "1978-05-09",
+      "venue": "Onondaga County War Memorial",
+      "city": "Syracuse",
+      "location": "NY",
+      "notes": ""
+    }
+  ]
+}
 ```
 
 ---
@@ -276,49 +308,53 @@ curl 'http://localhost:8080/shows?set_name=acoustic'
 **Response**
 
 ```json
-[
-  {
-    "show_id": 1961,
-    "date": "1969-12-26",
-    "venue": "McFarlin Auditorium, Southern Methodist University",
-    "city": "Dallas",
-    "location": "TX",
-    "notes": "Dave's Picks Volume 43"
-  },
-  {
-    "show_id": 1011,
-    "date": "1981-05-22",
-    "venue": "Warfield Theatre",
-    "city": "San Francisco",
-    "location": "CA",
-    "notes": "A benefit supporting Nuclear Disarmament. John Kahn on Upright Bass. Phil was absent."
-  },
-  {
-    "show_id": 1055,
-    "date": "1981-10-16",
-    "venue": "Melkweg",
-    "city": "Amsterdam",
-    "location": "Netherlands",
-    "notes": ""
-  },
-  {
-    "show_id": 1044,
-    "date": "1981-12-12",
-    "venue": "Fiesta Hall, County Fairgrounds",
-    "city": "San Mateo",
-    "location": "CA",
-    "notes": "Dance for Disarmament. Acoustic set with Joan Baez. Brent was absent."
-  },
-  {
-    "show_id": 1039,
-    "date": "1981-12-31",
-    "venue": "Oakland Civic Auditorium",
-    "city": "Oakland",
-    "location": "CA",
-    "notes": "The acoustic set started with Joan Baez solo. The songs listed here included the full band."
-  },
-  ...
-]
+{
+  "count": 62,
+  "next": "/shows?limit=5&offset=5&set_name=acoustic",
+  "previous": null,
+  "results": [
+    {
+      "show_id": 1961,
+      "date": "1969-12-26",
+      "venue": "McFarlin Auditorium, Southern Methodist University",
+      "city": "Dallas",
+      "location": "TX",
+      "notes": "Dave's Picks Volume 43"
+    },
+    {
+      "show_id": 1694,
+      "date": "1970-01-31",
+      "venue": "The Warehouse",
+      "city": "New Orleans",
+      "location": "LA",
+      "notes": "Show changed to mostly acoustic due to technical problems. Extended break between The Race Is On and Black Peter. Day of New Orleans bust."
+    },
+    {
+      "show_id": 1753,
+      "date": "1970-04-24",
+      "venue": "Mammoth Gardens",
+      "city": "Denver",
+      "location": "CO",
+      "notes": ""
+    },
+    {
+      "show_id": 1750,
+      "date": "1970-05-01",
+      "venue": "Gymnasium, Alfred State College, SUNY",
+      "city": "Alfred",
+      "location": "NY",
+      "notes": "There was a NRPS set between the acoustic and electric GD sets."
+    },
+    {
+      "show_id": 1749,
+      "date": "1970-05-02",
+      "venue": "West Gym, Harpur College, SUNY",
+      "city": "Binghamton",
+      "location": "NY",
+      "notes": "Dick's Picks Volume 8. There was a NRPS set between the acoustic and electric GD sets."
+    }
+  ]
+}
 ```
 
 ---
@@ -326,30 +362,59 @@ curl 'http://localhost:8080/shows?set_name=acoustic'
 #### `GET /shows?venue=`
 
 ```bash
-curl 'http://localhost:8080/shows?venue=dream'
+curl 'http://localhost:8080/shows?venue=creek'
 ```
 
 **Response**
 
 ```json
-[
-  {
-    "show_id": 1868,
-    "date": "1969-02-22",
-    "venue": "Dream Bowl",
-    "city": "Vallejo",
-    "location": "CA",
-    "notes": ""
-  },
-  {
-    "show_id": 1869,
-    "date": "1969-02-21",
-    "venue": "Dream Bowl",
-    "city": "Vallejo",
-    "location": "CA",
-    "notes": "This may be the second of two sets"
-  }
-]
+{
+  "count": 16,
+  "next": "/shows?limit=5&offset=5&venue=creek",
+  "previous": null,
+  "results": [
+    {
+      "show_id": 32,
+      "date": "1995-07-02",
+      "venue": "Deer Creek Music Center",
+      "city": "Noblesville",
+      "location": "IN",
+      "notes": ""
+    },
+    {
+      "show_id": 75,
+      "date": "1994-07-21",
+      "venue": "Deer Creek Music Center",
+      "city": "Noblesville",
+      "location": "IN",
+      "notes": ""
+    },
+    {
+      "show_id": 76,
+      "date": "1994-07-20",
+      "venue": "Deer Creek Music Center",
+      "city": "Noblesville",
+      "location": "IN",
+      "notes": ""
+    },
+    {
+      "show_id": 77,
+      "date": "1994-07-19",
+      "venue": "Deer Creek Music Center",
+      "city": "Noblesville",
+      "location": "IN",
+      "notes": ""
+    },
+    {
+      "show_id": 188,
+      "date": "1993-06-23",
+      "venue": "Deer Creek Music Center",
+      "city": "Noblesville",
+      "location": "IN",
+      "notes": ""
+    }
+  ]
+}
 ```
 
 ---
@@ -363,33 +428,53 @@ curl 'http://localhost:8080/shows?has_notes=true'
 **Response**
 
 ```json
-[
-  {
-    "show_id": 1869,
-    "date": "1969-02-21",
-    "venue": "Dream Bowl",
-    "city": "Vallejo",
-    "location": "CA",
-    "notes": "This may be the second of two sets"
-  },
-  {
-    "show_id": 1867,
-    "date": "1969-02-27",
-    "venue": "Fillmore West",
-    "city": "San Francisco",
-    "location": "CA",
-    "notes": "Fillmore West 1969: Complete Recordings"
-  },
-  {
-    "show_id": 1866,
-    "date": "1969-02-28",
-    "venue": "Fillmore West",
-    "city": "San Francisco",
-    "location": "CA",
-    "notes": "Fillmore West 1969: Complete Recordings"
-  },
-  ...
-]
+{
+  "count": 383,
+  "next": "/shows?has_notes=true&limit=5&offset=5",
+  "previous": null,
+  "results": [
+    {
+      "show_id": 2274,
+      "date": "1965-12-04",
+      "venue": "Big Nig's House",
+      "city": "San Jose",
+      "location": "CA",
+      "notes": "First appearance as The Grateful Dead. San Jose Acid Test."
+    },
+    {
+      "show_id": 2273,
+      "date": "1965-12-10",
+      "venue": "Fillmore Auditorium",
+      "city": "San Francisco",
+      "location": "CA",
+      "notes": "First show as The Grateful Dead. Mime Troupe Benefit."
+    },
+    {
+      "show_id": 2275,
+      "date": "1965-12-11",
+      "venue": "The Big Beat",
+      "city": "Palo Alto",
+      "location": "CA",
+      "notes": "Big Beat Acid Test"
+    },
+    {
+      "show_id": 2276,
+      "date": "1965-12-18",
+      "venue": "Muir Beach Lodge",
+      "city": "Muir Beach",
+      "location": "CA",
+      "notes": "Muir Beach Acid Test"
+    },
+    {
+      "show_id": 2277,
+      "date": "1966-01-07",
+      "venue": "The Matrix",
+      "city": "San Francisco",
+      "location": "CA",
+      "notes": "This setlist has never been confirmed and there are no recordings."
+    }
+  ]
+}
 ```
 
 ---
@@ -397,46 +482,59 @@ curl 'http://localhost:8080/shows?has_notes=true'
 #### `/GET /shows?year=`
 
 ```bash
-curl 'http://localhost:8080/shows?year=1965'
+curl 'http://localhost:8080/shows?year=1968'
 ```
 
 **Response**
 
 ```json
-[
-  {
-    "show_id": 2274,
-    "date": "1965-12-04",
-    "venue": "Big Nig's House",
-    "city": "San Jose",
-    "location": "CA",
-    "notes": "First appearance as The Grateful Dead. San Jose Acid Test."
-  },
-  {
-    "show_id": 2273,
-    "date": "1965-12-10",
-    "venue": "Fillmore Auditorium",
-    "city": "San Francisco",
-    "location": "CA",
-    "notes": "First show as The Grateful Dead. Mime Troupe Benefit."
-  },
-  {
-    "show_id": 2275,
-    "date": "1965-12-11",
-    "venue": "The Big Beat",
-    "city": "Palo Alto",
-    "location": "CA",
-    "notes": "Big Beat Acid Test"
-  },
-  {
-    "show_id": 2276,
-    "date": "1965-12-18",
-    "venue": "Muir Beach Lodge",
-    "city": "Muir Beach",
-    "location": "CA",
-    "notes": "Muir Beach Acid Test"
-  }
-]
+{
+  "count": 122,
+  "next": "/shows?limit=5&offset=5&year=1968",
+  "previous": null,
+  "results": [
+    {
+      "show_id": 1995,
+      "date": "1968-01-17",
+      "venue": "Carousel Ballroom",
+      "city": "San Francisco",
+      "location": "CA",
+      "notes": ""
+    },
+    {
+      "show_id": 1994,
+      "date": "1968-01-20",
+      "venue": "Eureka Municipal Auditorium",
+      "city": "Eureka",
+      "location": "CA",
+      "notes": ""
+    },
+    {
+      "show_id": 2229,
+      "date": "1968-01-26",
+      "venue": "Eagles Auditorium",
+      "city": "Seattle",
+      "location": "WA",
+      "notes": ""
+    },
+    {
+      "show_id": 2272,
+      "date": "1968-01-27",
+      "venue": "Eagles Auditorium",
+      "city": "Seattle",
+      "location": "WA",
+      "notes": ""
+    },
+    {
+      "show_id": 2496,
+      "date": "1968-01-29",
+      "venue": "College Center Ballroom, Portland State College",
+      "city": "Portland",
+      "location": "OR",
+      "notes": ""
+    }
+  ]
+}
 ```
 
 ---
@@ -444,54 +542,59 @@ curl 'http://localhost:8080/shows?year=1965'
 #### `GET /shows?location=`
 
 ```bash
-curl 'http://localhost:8080/shows?location=NM'
+curl 'http://localhost:8080/shows?location=CA'
 ```
 
 **Response**
 
 ```json
-[
-  {
-    "show_id": 1680,
-    "date": "1971-11-17",
-    "venue": "Albuquerque Civic Auditorium",
-    "city": "Albuquerque",
-    "location": "NM",
-    "notes": "Pigpen was absent. Dave's Picks Volume 26."
-  },
-  {
-    "show_id": 1360,
-    "date": "1977-10-07",
-    "venue": "University Arena, University Of New Mexico",
-    "city": "Albuquerque",
-    "location": "NM",
-    "notes": ""
-  },
-  {
-    "show_id": 958,
-    "date": "1982-10-17",
-    "venue": "Downs at Santa Fe",
-    "city": "Santa Fe",
-    "location": "NM",
-    "notes": ""
-  },
-  {
-    "show_id": 871,
-    "date": "1983-09-10",
-    "venue": "Downs at Santa Fe",
-    "city": "Santa Fe",
-    "location": "NM",
-    "notes": ""
-  },
-  {
-    "show_id": 870,
-    "date": "1983-09-11",
-    "venue": "Downs at Santa Fe",
-    "city": "Santa Fe",
-    "location": "NM",
-    "notes": "Dave's Picks Volume 52"
-  }
-]
+{
+  "count": 830,
+  "next": "/shows?limit=5&location=ca&offset=5",
+  "previous": null,
+  "results": [
+    {
+      "show_id": 2274,
+      "date": "1965-12-04",
+      "venue": "Big Nig's House",
+      "city": "San Jose",
+      "location": "CA",
+      "notes": "First appearance as The Grateful Dead. San Jose Acid Test."
+    },
+    {
+      "show_id": 2273,
+      "date": "1965-12-10",
+      "venue": "Fillmore Auditorium",
+      "city": "San Francisco",
+      "location": "CA",
+      "notes": "First show as The Grateful Dead. Mime Troupe Benefit."
+    },
+    {
+      "show_id": 2275,
+      "date": "1965-12-11",
+      "venue": "The Big Beat",
+      "city": "Palo Alto",
+      "location": "CA",
+      "notes": "Big Beat Acid Test"
+    },
+    {
+      "show_id": 2276,
+      "date": "1965-12-18",
+      "venue": "Muir Beach Lodge",
+      "city": "Muir Beach",
+      "location": "CA",
+      "notes": "Muir Beach Acid Test"
+    },
+    {
+      "show_id": 2277,
+      "date": "1966-01-07",
+      "venue": "The Matrix",
+      "city": "San Francisco",
+      "location": "CA",
+      "notes": "This setlist has never been confirmed and there are no recordings."
+    }
+  ]
+}
 ```
 
 ---
@@ -535,30 +638,59 @@ curl "http://localhost:8080/shows?year=1972&location=denmark"
 #### `GET /shows?city=`
 
 ```bash
-curl "http://localhost:8080/city=reno"
+curl localhost:8080/city=springfield
 ```
 
 **Response**
 
 ```json
-[
-  {
-    "show_id": 1422,
-    "date": "1974-05-12",
-    "venue": "Mackay Stadium, University Of Nevada",
-    "city": "Reno",
-    "location": "NV",
-    "notes": ""
-  },
-  {
-    "show_id": 928,
-    "date": "1982-03-13",
-    "venue": "Centennial Coliseum",
-    "city": "Reno",
-    "location": "NV",
-    "notes": ""
-  }
-]
+{
+  "count": 10,
+  "next": "/shows?city=springfield&limit=5&offset=5",
+  "previous": null,
+  "results": [
+    {
+      "show_id": 1572,
+      "date": "1972-10-02",
+      "venue": "Springfield Civic Center Arena",
+      "city": "Springfield",
+      "location": "MA",
+      "notes": ""
+    },
+    {
+      "show_id": 1476,
+      "date": "1973-03-28",
+      "venue": "Springfield Civic Center Arena",
+      "city": "Springfield",
+      "location": "MA",
+      "notes": "Dave's Picks Volume 16"
+    },
+    {
+      "show_id": 1408,
+      "date": "1974-06-30",
+      "venue": "Springfield Civic Center Arena",
+      "city": "Springfield",
+      "location": "MA",
+      "notes": "Phil and Ned Seastones between sets."
+    },
+    {
+      "show_id": 1315,
+      "date": "1977-04-23",
+      "venue": "Springfield Civic Center Arena",
+      "city": "Springfield",
+      "location": "MA",
+      "notes": ""
+    },
+    {
+      "show_id": 1246,
+      "date": "1978-05-11",
+      "venue": "Springfield Civic Center Arena",
+      "city": "Springfield",
+      "location": "MA",
+      "notes": "Dick's Picks Volume 25"
+    }
+  ]
+}
 ```
 
 ---
@@ -610,25 +742,33 @@ curl 'http://localhost:8080/songs?sort=most_played'
 **Response**
 
 ```json
-[
-  {
-    "song": "China Cat Sunflower > I Know You Rider",
-    "times_played": 420
-  },
-  {
-    "song": "Jack Straw",
-    "times_played": 410
-  },
-  {
-    "song": "Tennessee Jed",
-    "times_played": 398
-  },
-  {
-    "song": "New Minglewood Blues",
-    "times_played": 377
-  },
-  ...
-]
+{
+  "count": 3306,
+  "next": "/songs?limit=5&offset=5&sort=most_played",
+  "previous": null,
+  "results": [
+    {
+      "song": "China Cat Sunflower > I Know You Rider",
+      "times_played": 420
+    },
+    {
+      "song": "Jack Straw",
+      "times_played": 410
+    },
+    {
+      "song": "Tennessee Jed",
+      "times_played": 398
+    },
+    {
+      "song": "New Minglewood Blues",
+      "times_played": 377
+    },
+    {
+      "song": "Loser",
+      "times_played": 338
+    }
+  ]
+}
 ```
 
 ---
@@ -642,25 +782,33 @@ curl 'http://localhost:8080/songs?sort=most_played&set_name=encore'
 **Response**
 
 ```json
-[
-  {
-    "song": "U.S. Blues",
-    "times_played": 288
-  },
-  {
-    "song": "Johnny B. Goode",
-    "times_played": 133
-  },
-  {
-    "song": "Brokedown Palace",
-    "times_played": 132
-  },
-  {
-    "song": "One More Saturday Night",
-    "times_played": 124
-  },
-  ...
-]
+{
+  "count": 155,
+  "next": "/songs?limit=5&offset=5&set_name=encore&sort=most_played",
+  "previous": null,
+  "results": [
+    {
+      "song": "U.S. Blues",
+      "times_played": 288
+    },
+    {
+      "song": "Johnny B. Goode",
+      "times_played": 133
+    },
+    {
+      "song": "Brokedown Palace",
+      "times_played": 132
+    },
+    {
+      "song": "One More Saturday Night",
+      "times_played": 124
+    },
+    {
+      "song": "It's All Over Now, Baby Blue",
+      "times_played": 116
+    }
+  ]
+}
 ```
 
 ---
@@ -668,50 +816,49 @@ curl 'http://localhost:8080/songs?sort=most_played&set_name=encore'
 #### `GET /songs?venue=dream`
 
 ```bash
-curl 'http://localhost:8080/songs?venue=dream'
+curl 'http://localhost:8080/songs?venue=creek'
 ```
 
 **Response**
 
 ```json
-[
-  {
-    "song": "Dark Star > Saint Stephen > The Eleven > Turn On Your Lovelight",
-    "venue": "Dream Bowl",
-    "city": "Vallejo",
-    "location": "CA"
-  },
-  {
-    "song": "Doin' That Rag",
-    "venue": "Dream Bowl",
-    "city": "Vallejo",
-    "location": "CA"
-  },
-  {
-    "song": "Doin' That Rag > Saint Stephen > The Eleven > Turn On Your Lovelight",
-    "venue": "Dream Bowl",
-    "city": "Vallejo",
-    "location": "CA"
-  },
-  {
-    "song": "Dupree's Diamond Blues > Mountains Of The Moon > Dark Star > Cryptical Envelopment > The Other One > Cryptical Envelopment > Death Don't Have No Mercy",
-    "venue": "Dream Bowl",
-    "city": "Vallejo",
-    "location": "CA"
-  },
-  {
-    "song": "Good Morning Little Schoolgirl",
-    "venue": "Dream Bowl",
-    "city": "Vallejo",
-    "location": "CA"
-  },
-  {
-    "song": "Morning Dew",
-    "venue": "Dream Bowl",
-    "city": "Vallejo",
-    "location": "CA"
-  }
-]
+{
+  "count": 119,
+  "next": "/songs?limit=5&offset=5&venue=creek",
+  "previous": null,
+  "results": [
+    {
+      "song": "Althea",
+      "venue": "Deer Creek Music Center",
+      "city": "Noblesville",
+      "location": "IN"
+    },
+    {
+      "song": "Althea > The Promised Land",
+      "venue": "Deer Creek Music Center",
+      "city": "Noblesville",
+      "location": "IN"
+    },
+    {
+      "song": "Beat It On Down The Line",
+      "venue": "Deer Creek Music Center",
+      "city": "Noblesville",
+      "location": "IN"
+    },
+    {
+      "song": "Bertha > Greatest Story Ever Told",
+      "venue": "Deer Creek Music Center",
+      "city": "Noblesville",
+      "location": "IN"
+    },
+    {
+      "song": "Big Railroad Blues",
+      "venue": "Deer Creek Music Center",
+      "city": "Noblesville",
+      "location": "IN"
+    }
+  ]
+}
 ```
 
 ---
@@ -725,25 +872,33 @@ curl "http://localhost:8080/songs?played_lt=30"
 **Response**
 
 ```json
-[
-  {
-    "song": "New Speedway Boogie",
-    "times_played": 28
-  },
-  {
-    "song": "Dark Star > Saint Stephen > The Eleven > Turn On Your Lovelight",
-    "times_played": 28
-  },
-  {
-    "song": "Sunrise",
-    "times_played": 28
-  },
-  {
-    "song": "Chinatown Shuffle",
-    "times_played": 28
-  },
-  ...
-]
+{
+  "count": 3168,
+  "next": "/songs?limit=5&offset=5&played_lt=30",
+  "previous": null,
+  "results": [
+    {
+      "song": "Dark Star > Saint Stephen > The Eleven > Turn On Your Lovelight",
+      "times_played": 28
+    },
+    {
+      "song": "Chinatown Shuffle",
+      "times_played": 28
+    },
+    {
+      "song": "New Speedway Boogie",
+      "times_played": 28
+    },
+    {
+      "song": "Sunrise",
+      "times_played": 28
+    },
+    {
+      "song": "Stella Blue",
+      "times_played": 26
+    }
+  ]
+}
 ```
 
 ---
@@ -763,22 +918,36 @@ curl http://localhost:8080/stats/songs-per-city
 **Response**
 
 ```json
-[
-  {
-    "city": "San Francisco",
-    "location": "CA",
-    "unique_song_count": 531
-  },
-  {
-    "city": "Oakland",
-    "location": "CA",
-    "unique_song_count": 438
-  },
-  {
-    "city": "New York",
-    "location": "NY",
-    "unique_song_count": 435
-  },
-  ...
-]
+{
+  "count": 280,
+  "next": "/stats/songs-per-city?limit=5&offset=5",
+  "previous": null,
+  "results": [
+    {
+      "city": "San Francisco",
+      "location": "CA",
+      "unique_song_count": 531
+    },
+    {
+      "city": "Oakland",
+      "location": "CA",
+      "unique_song_count": 438
+    },
+    {
+      "city": "New York",
+      "location": "NY",
+      "unique_song_count": 435
+    },
+    {
+      "city": "Philadelphia",
+      "location": "PA",
+      "unique_song_count": 287
+    },
+    {
+      "city": "Boston",
+      "location": "MA",
+      "unique_song_count": 240
+    }
+  ]
+}
 ```
