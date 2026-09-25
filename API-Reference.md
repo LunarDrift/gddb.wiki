@@ -18,7 +18,7 @@ Songs that segue into each other within a set are represented as a single string
 Returns a single show.
 | Example | Behavior |
 |---|---|
-| `curl http://localhost:8080/shows/756` | Search by show ID. |
+| `curl localhost:8080/shows/756` | Search by show ID. |
 
 
 **Response**
@@ -182,7 +182,7 @@ Note: this is a summary shape - no `sets` included. Fetch the individual show by
 #### `GET /shows?start_date=&end_date=`
 
 ```bash
-curl 'http://localhost:8080/shows?start_date=1970-01-01&end_date=1970-12-31'
+curl localhost:8080/shows?start_date=1970-01-01&end_date=1970-12-31
 ```
 
 **Response**
@@ -242,7 +242,7 @@ curl 'http://localhost:8080/shows?start_date=1970-01-01&end_date=1970-12-31'
 #### `GET /shows?song=`
 
 ```bash
-curl 'http://localhost:8080/shows?song=werewolves'
+curl localhost:8080/shows?song=werewolves
 ```
 
 **Response**
@@ -302,7 +302,7 @@ curl 'http://localhost:8080/shows?song=werewolves'
 ### `GET /shows?set_name=`
 
 ```bash
-curl 'http://localhost:8080/shows?set_name=acoustic'
+curl localhost:8080/shows?set_name=acoustic
 ```
 
 **Response**
@@ -362,7 +362,7 @@ curl 'http://localhost:8080/shows?set_name=acoustic'
 #### `GET /shows?venue=`
 
 ```bash
-curl 'http://localhost:8080/shows?venue=creek'
+curl localhost:8080/shows?venue=creek
 ```
 
 **Response**
@@ -422,7 +422,7 @@ curl 'http://localhost:8080/shows?venue=creek'
 #### `GET /shows?has_notes=`
 
 ```bash
-curl 'http://localhost:8080/shows?has_notes=true'
+curl localhost:8080/shows?has_notes=true
 ```
 
 **Response**
@@ -482,7 +482,7 @@ curl 'http://localhost:8080/shows?has_notes=true'
 #### `/GET /shows?year=`
 
 ```bash
-curl 'http://localhost:8080/shows?year=1968'
+curl localhost:8080/shows?year=1968
 ```
 
 **Response**
@@ -542,7 +542,7 @@ curl 'http://localhost:8080/shows?year=1968'
 #### `GET /shows?location=`
 
 ```bash
-curl 'http://localhost:8080/shows?location=CA'
+curl localhost:8080/shows?location=CA
 ```
 
 **Response**
@@ -602,7 +602,7 @@ curl 'http://localhost:8080/shows?location=CA'
 #### `GET /shows?year=&location=`
 
 ```bash
-curl "http://localhost:8080/shows?year=1972&location=denmark"
+curl localhost:8080/shows?year=1972&location=denmark
 ```
 
 **Response**
@@ -704,7 +704,7 @@ Returns stats for a single song.
 **Example**
 
 ```bash
-curl http://localhost:8080/songs/althea
+curl localhost:8080/songs/althea
 ```
 
 **Response**
@@ -736,7 +736,7 @@ Returns a filtered/sorted list of songs. Query parameters split into **filters**
 #### `GET /songs?sort=most_played`
 
 ```bash
-curl 'http://localhost:8080/songs?sort=most_played'
+curl localhost:8080/songs?sort=most_played
 ```
 
 **Response**
@@ -776,7 +776,7 @@ curl 'http://localhost:8080/songs?sort=most_played'
 #### `GET /songs?sort=most_played&set_name=encore`
 
 ```bash
-curl 'http://localhost:8080/songs?sort=most_played&set_name=encore'
+curl localhost:8080/songs?sort=most_played&set_name=encore
 ```
 
 **Response**
@@ -816,7 +816,7 @@ curl 'http://localhost:8080/songs?sort=most_played&set_name=encore'
 #### `GET /songs?venue=dream`
 
 ```bash
-curl 'http://localhost:8080/songs?venue=creek'
+curl localhost:8080/songs?venue=creek
 ```
 
 **Response**
@@ -866,7 +866,7 @@ curl 'http://localhost:8080/songs?venue=creek'
 #### `GET /songs?played_lt=30`
 
 ```bash
-curl "http://localhost:8080/songs?played_lt=30"
+curl localhost:8080/songs?played_lt=30
 ```
 
 **Response**
@@ -912,7 +912,7 @@ curl "http://localhost:8080/songs?played_lt=30"
 **Example**
 
 ```bash
-curl http://localhost:8080/stats/songs-per-city
+curl localhost:8080/stats/songs-per-city
 ```
 
 **Response**
