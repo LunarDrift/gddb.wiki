@@ -168,14 +168,15 @@ Note: this is a summary shape - no `sets` included. Fetch the individual show by
 
 | Parameter | Type | Description | Example |
 |---|---|---|---|
-| `start_date` / `end_date` | string | Shows within a date range | `start_date=1970-01-01&end_date=1970-01-31` |
-| `song` | string | Shows where this song was played | `song=althea` |
-| `set_name` | string | Shows containing a given set (e.g. acoustic, encore) | `set_name=acoustic` |
+| `start_date` / `end_date` | string | Shows within a date range | `/shows/start_date=1970-01-01&end_date=1970-01-31` |
+| `song` | string | Shows where this song was played | `/shows/song=althea` |
+| `set_name` | string | Shows containing a given set (e.g. acoustic, encore) | `/shows/set_name=acoustic` |
 | `venue` | string | Shows at a venue matching this name | `venue=fillmore` |
-| `has_notes` | bool | Shows that have notes attached | `has_notes=true` `has_notes=false` |
-| `year` | int | Shows from a given year | `year=1973` |
-| `location` | string | Shows in a given state or country. States should be standard 2 letter abbreviations. **Case-insensitive** | `location=NY`  `location=england`|
-| `city` | string | Shows from a given city | `city=reno` |
+| `has_notes` | bool | Shows that have notes attached | `/shows/has_notes=true` `/shows/has_notes=false` |
+| `notes` | string | Shows that include the given query in their show notes | `/shows/notes=benefit` |
+| `year` | int | Shows from a given year | `/shows/year=1973` |
+| `location` | string | Shows in a given state or country. States should be standard 2 letter abbreviations. **Case-insensitive** | `/shows/location=NY`  `/shows/location=england`|
+| `city` | string | Shows from a given city | `/shows/city=reno` |
 
 ---
 
@@ -472,6 +473,66 @@ curl localhost:8080/shows?has_notes=true
       "city": "San Francisco",
       "location": "CA",
       "notes": "This setlist has never been confirmed and there are no recordings."
+    }
+  ]
+}
+```
+
+---
+
+#### `/GET /shows?notes=`
+
+```bash
+curl localhost:8080/shows?notes=benefit
+```
+
+**Response**
+
+```json
+{
+  "count": 21,
+  "next": "/shows?limit=5&notes=benefit&offset=5",
+  "previous": null,
+  "results": [
+    {
+      "show_id": 2273,
+      "date": "1965-12-10",
+      "venue": "Fillmore Auditorium",
+      "city": "San Francisco",
+      "location": "CA",
+      "notes": "First show as The Grateful Dead. Mime Troupe Benefit."
+    },
+    {
+      "show_id": 2278,
+      "date": "1966-01-14",
+      "venue": "Fillmore Auditorium",
+      "city": "San Francisco",
+      "location": "CA",
+      "notes": "Mime Troupe Benefit"
+    },
+    {
+      "show_id": 2223,
+      "date": "1966-05-19",
+      "venue": "Avalon Ballroom",
+      "city": "San Francisco",
+      "location": "CA",
+      "notes": "Straight Theater Benefit"
+    },
+    {
+      "show_id": 2293,
+      "date": "1966-05-29",
+      "venue": "California Hall",
+      "city": "San Francisco",
+      "location": "CA",
+      "notes": "LEMAR benefit"
+    },
+    {
+      "show_id": 2319,
+      "date": "1966-09-11",
+      "venue": "Fillmore Auditorium",
+      "city": "San Francisco",
+      "location": "CA",
+      "notes": "Both/And jazz club benefit."
     }
   ]
 }
