@@ -13,6 +13,70 @@ Songs that segue into each other within a set are represented as a single string
 
 ## Shows
 
+### `GET /shows/random`
+
+Returns a random single show object.
+
+| Example | Description |
+|---|---|
+| `curl http://localhost:8080/shows/random` | Returns a random show. |
+
+
+**Response**
+
+```json
+{
+  "show_id": 957,
+  "date": "1982-11-26",
+  "venue": "Bob Marley Performing Arts Center",
+  "city": "Montego Bay",
+  "location": "Jamaica",
+  "notes": "Jamaica World Music Festival - 4:30 to 7:00 AM - often labeled as 11/25",
+  "sets": [
+    {
+      "set_name": "set_1",
+      "songs": [
+        "Sugaree > New Minglewood Blues",
+        "Loser",
+        "Man Smart (Woman Smarter)",
+        "Althea > Let It Grow"
+      ]
+    },
+    {
+      "set_name": "set_2",
+      "songs": [
+        "Samson And Delilah",
+        "Scarlet Begonias > Fire On The Mountain > drums > space > Throwing Stones > Not Fade Away > Black Peter > Good Lovin'"
+      ]
+    }
+  ],
+  "footnotes": {}
+}
+```
+
+---
+
+### `GET /shows`
+
+Returns a filtered list of shows.
+Note: this is a summary shape - no `sets` included. Fetch the individual show by its ID (`GET /shows/{id}`) for the full setlist.
+
+| Parameter | Type | Description | Example |
+|---|---|---|---|
+| `id` | int | Get single show details by its ID | `/shows?id=756` |
+| `date` | string | Get show details by exact date (YYYY-MM-DD) | `/shows?date=1970-06-24` |
+| `start_date` / `end_date` | string | Shows within a date range | `/shows/start_date=1970-01-01&end_date=1970-01-31` |
+| `song` | string | Shows where this song was played | `/shows/song=althea` |
+| `set_name` | string | Shows containing a given set (e.g. acoustic, encore) | `/shows/set_name=acoustic` |
+| `venue` | string | Shows at a venue matching this name | `venue=fillmore` |
+| `has_notes` | bool | Shows that have notes attached | `/shows/has_notes=true` `/shows/has_notes=false` |
+| `notes` | string | Shows that include the given query in their show notes | `/shows/notes=benefit` |
+| `year` | int | Shows from a given year | `/shows/year=1973` |
+| `location` | string | Shows in a given state or country. States should be standard 2 letter abbreviations. **Case-insensitive** | `/shows/location=NY`  `/shows/location=england`|
+| `city` | string | Shows from a given city | `/shows/city=reno` |
+
+---
+
 ### `GET /shows?id=`
 
 Returns a single show.
@@ -115,68 +179,6 @@ Returns a list of show results. Some dates have multiple shows (Early/Late shows
   }
 ]
 ```
-
----
-
-### `GET /shows/random`
-
-Returns a random single show object.
-
-| Example | Description |
-|---|---|
-| `curl http://localhost:8080/shows/random` | Returns a random show. |
-
-
-**Response**
-
-```json
-{
-  "show_id": 957,
-  "date": "1982-11-26",
-  "venue": "Bob Marley Performing Arts Center",
-  "city": "Montego Bay",
-  "location": "Jamaica",
-  "notes": "Jamaica World Music Festival - 4:30 to 7:00 AM - often labeled as 11/25",
-  "sets": [
-    {
-      "set_name": "set_1",
-      "songs": [
-        "Sugaree > New Minglewood Blues",
-        "Loser",
-        "Man Smart (Woman Smarter)",
-        "Althea > Let It Grow"
-      ]
-    },
-    {
-      "set_name": "set_2",
-      "songs": [
-        "Samson And Delilah",
-        "Scarlet Begonias > Fire On The Mountain > drums > space > Throwing Stones > Not Fade Away > Black Peter > Good Lovin'"
-      ]
-    }
-  ],
-  "footnotes": {}
-}
-```
-
----
-
-### `GET /shows`
-
-Returns a filtered list of shows.
-Note: this is a summary shape - no `sets` included. Fetch the individual show by its ID (`GET /shows/{id}`) for the full setlist.
-
-| Parameter | Type | Description | Example |
-|---|---|---|---|
-| `start_date` / `end_date` | string | Shows within a date range | `/shows/start_date=1970-01-01&end_date=1970-01-31` |
-| `song` | string | Shows where this song was played | `/shows/song=althea` |
-| `set_name` | string | Shows containing a given set (e.g. acoustic, encore) | `/shows/set_name=acoustic` |
-| `venue` | string | Shows at a venue matching this name | `venue=fillmore` |
-| `has_notes` | bool | Shows that have notes attached | `/shows/has_notes=true` `/shows/has_notes=false` |
-| `notes` | string | Shows that include the given query in their show notes | `/shows/notes=benefit` |
-| `year` | int | Shows from a given year | `/shows/year=1973` |
-| `location` | string | Shows in a given state or country. States should be standard 2 letter abbreviations. **Case-insensitive** | `/shows/location=NY`  `/shows/location=england`|
-| `city` | string | Shows from a given city | `/shows/city=reno` |
 
 ---
 
