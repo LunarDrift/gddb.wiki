@@ -13,49 +13,6 @@ Songs that segue into each other within a set are represented as a single string
 
 ## Shows
 
-### `GET /shows/random`
-
-Returns a random single show object.
-
-| Example | Description |
-|---|---|
-| `curl http://localhost:8080/shows/random` | Returns a random show. |
-
-
-**Response**
-
-```json
-{
-  "show_id": 957,
-  "date": "1982-11-26",
-  "venue": "Bob Marley Performing Arts Center",
-  "city": "Montego Bay",
-  "location": "Jamaica",
-  "notes": "Jamaica World Music Festival - 4:30 to 7:00 AM - often labeled as 11/25",
-  "sets": [
-    {
-      "set_name": "set_1",
-      "songs": [
-        "Sugaree > New Minglewood Blues",
-        "Loser",
-        "Man Smart (Woman Smarter)",
-        "Althea > Let It Grow"
-      ]
-    },
-    {
-      "set_name": "set_2",
-      "songs": [
-        "Samson And Delilah",
-        "Scarlet Begonias > Fire On The Mountain > drums > space > Throwing Stones > Not Fade Away > Black Peter > Good Lovin'"
-      ]
-    }
-  ],
-  "footnotes": {}
-}
-```
-
----
-
 ### `GET /shows`
 
 Returns a filtered list of shows.
@@ -758,6 +715,49 @@ curl localhost:8080/city=springfield
       "notes": "Dick's Picks Volume 25"
     }
   ]
+}
+```
+
+---
+
+### `GET /shows/random`
+
+Returns a random single show object.
+
+| Example | Description |
+|---|---|
+| `curl http://localhost:8080/shows/random` | Returns a random show. |
+
+
+**Response**
+
+```json
+{
+  "show_id": 957,
+  "date": "1982-11-26",
+  "venue": "Bob Marley Performing Arts Center",
+  "city": "Montego Bay",
+  "location": "Jamaica",
+  "notes": "Jamaica World Music Festival - 4:30 to 7:00 AM - often labeled as 11/25",
+  "sets": [
+    {
+      "set_name": "set_1",
+      "songs": [
+        "Sugaree > New Minglewood Blues",
+        "Loser",
+        "Man Smart (Woman Smarter)",
+        "Althea > Let It Grow"
+      ]
+    },
+    {
+      "set_name": "set_2",
+      "songs": [
+        "Samson And Delilah",
+        "Scarlet Begonias > Fire On The Mountain > drums > space > Throwing Stones > Not Fade Away > Black Peter > Good Lovin'"
+      ]
+    }
+  ],
+  "footnotes": {}
 }
 ```
 
