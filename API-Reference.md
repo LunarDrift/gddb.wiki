@@ -34,13 +34,78 @@ Note: this is a summary shape - no `sets` included. Fetch the individual show by
 
 ---
 
+#### `GET /shows`
+Returns a paginated list of all available shows.
+
+**Example**
+
+```bash
+curl localhost:8080/shows
+```
+
+**Response**
+
+```json
+{
+  "count": 2309,
+  "next": "/shows?limit=5&offset=5",
+  "previous": null,
+  "results": [
+    {
+      "show_id": 2274,
+      "date": "1965-12-04",
+      "venue": "Big Nig's House",
+      "city": "San Jose",
+      "location": "CA",
+      "notes": "First appearance as The Grateful Dead. San Jose Acid Test."
+    },
+    {
+      "show_id": 2273,
+      "date": "1965-12-10",
+      "venue": "Fillmore Auditorium",
+      "city": "San Francisco",
+      "location": "CA",
+      "notes": "First show as The Grateful Dead. Mime Troupe Benefit."
+    },
+    {
+      "show_id": 2275,
+      "date": "1965-12-11",
+      "venue": "The Big Beat",
+      "city": "Palo Alto",
+      "location": "CA",
+      "notes": "Big Beat Acid Test"
+    },
+    {
+      "show_id": 2276,
+      "date": "1965-12-18",
+      "venue": "Muir Beach Lodge",
+      "city": "Muir Beach",
+      "location": "CA",
+      "notes": "Muir Beach Acid Test"
+    },
+    {
+      "show_id": 2277,
+      "date": "1966-01-07",
+      "venue": "The Matrix",
+      "city": "San Francisco",
+      "location": "CA",
+      "notes": "This setlist has never been confirmed and there are no recordings."
+    }
+  ]
+}
+```
+
+---
+
 #### `GET /shows?id=`
 
-Returns a single show.
-| Example | Behavior |
-|---|---|
-| `curl localhost:8080/shows?id=756` | Search by show ID. |
+Returns a details for a single show.
 
+**Example**
+
+```bash
+curl localhost:8080/shows?id=756
+```
 
 **Response**
 
@@ -87,12 +152,13 @@ Returns a single show.
 
 #### `GET /shows?date=`
 
-Returns a list of show results. Some dates have multiple shows (Early/Late shows).
+Returns a list of show details. Some dates have multiple shows (Early/Late shows).
 
-| Example | Description |
-|---|---|
-| `curl http://localhost:8080/shows?date=1968-06-14` | Search by date. YYYY-MM-DD format. |
+**Example**
 
+```bash
+curl http://localhost:8080/shows?date=1968-06-14
+```
 
 **Response**
 
@@ -140,6 +206,10 @@ Returns a list of show results. Some dates have multiple shows (Early/Late shows
 ---
 
 #### `GET /shows?start_date=&end_date=`
+
+Returns a list of shows between the `start_date` and `end_date`.
+
+**Example**
 
 ```bash
 curl localhost:8080/shows?start_date=1970-01-01&end_date=1970-12-31
@@ -201,6 +271,10 @@ curl localhost:8080/shows?start_date=1970-01-01&end_date=1970-12-31
 
 #### `GET /shows?song=`
 
+Returns a list of shows where a certain song was played. Partial word-matches - i.e. searching 'werewolves' will return results for the song 'Werewolves of London'.
+
+**Example**
+
 ```bash
 curl localhost:8080/shows?song=werewolves
 ```
@@ -260,6 +334,10 @@ curl localhost:8080/shows?song=werewolves
 ---
 
 #### `GET /shows?set_name=`
+
+Returns a list of shows where a specific set was played. Valid `set_names` are: `set_1`, `set_2`, `set_3`, `encore`, `acoustic`, `electric`, `acoustic_1`, `acoustic_2`.
+
+**Example**
 
 ```bash
 curl localhost:8080/shows?set_name=acoustic
@@ -321,6 +399,10 @@ curl localhost:8080/shows?set_name=acoustic
 
 #### `GET /shows?venue=`
 
+Returns a list of shows played at a specific venue. Partial word-matching. I.e. searching 'creek' will return results for the venue 'Deer Creek Music Center'.
+
+**Example**
+
 ```bash
 curl localhost:8080/shows?venue=creek
 ```
@@ -380,6 +462,10 @@ curl localhost:8080/shows?venue=creek
 ---
 
 #### `GET /shows?has_notes=`
+
+Returns a list of shows based on whether they include show notes.
+
+**Example**
 
 ```bash
 curl localhost:8080/shows?has_notes=true
@@ -441,6 +527,10 @@ curl localhost:8080/shows?has_notes=true
 
 #### `/GET /shows?notes=`
 
+Returns a list of shows filtered by whether the query is included in the notes. Partial-word matching.
+
+**Example**
+
 ```bash
 curl localhost:8080/shows?notes=benefit
 ```
@@ -499,10 +589,14 @@ curl localhost:8080/shows?notes=benefit
 
 ---
 
-#### `/GET /shows?year=`
+#### `/GET /shows?year=&month=&day=`
+
+Returns a list of shows filtered by date parts. Ex. every show played in January 1968.
+
+**Example**
 
 ```bash
-curl localhost:8080/shows?year=1968
+curl localhost:8080/shows?year=1968&month=1&day
 ```
 
 **Response**
@@ -510,7 +604,7 @@ curl localhost:8080/shows?year=1968
 ```json
 {
   "count": 122,
-  "next": "/shows?limit=5&offset=5&year=1968",
+  "next": "/shows?limit=5&offset=5&year=1968&month=1&day=",
   "previous": null,
   "results": [
     {
@@ -560,6 +654,10 @@ curl localhost:8080/shows?year=1968
 ---
 
 #### `GET /shows?location=`
+
+Returns a list of shows filtered by location (State/Country). Case-insensitive. Use 2-letter state abbreviations.
+
+**Example**
 
 ```bash
 curl localhost:8080/shows?location=CA
@@ -621,6 +719,10 @@ curl localhost:8080/shows?location=CA
 
 #### `GET /shows?year=&location=`
 
+Returns a list of shows filtered by year and location (State/Country). States use 2-letter abbreviations.
+
+**Example**
+
 ```bash
 curl localhost:8080/shows?year=1972&location=denmark
 ```
@@ -660,7 +762,14 @@ curl localhost:8080/shows?year=1972&location=denmark
   ]
 }
 ```
+
+---
+
 #### `GET /shows?city=`
+
+Returns a list of shows filtered by city.
+
+**Example**
 
 ```bash
 curl localhost:8080/city=springfield
@@ -724,10 +833,11 @@ curl localhost:8080/city=springfield
 
 Returns a random single show object.
 
-| Example | Description |
-|---|---|
-| `curl http://localhost:8080/shows/random` | Returns a random show. |
+**Example**
 
+```bash
+curl http://localhost:8080/shows/random
+```
 
 **Response**
 
