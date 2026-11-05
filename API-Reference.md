@@ -13,12 +13,12 @@ Songs that segue into each other within a set are represented as a single string
 
 ## Shows
 
-### `GET /shows/{id}`
+### `GET /shows?id=`
 
 Returns a single show.
 | Example | Behavior |
 |---|---|
-| `curl localhost:8080/shows/756` | Search by show ID. |
+| `curl localhost:8080/shows?id=756` | Search by show ID. |
 
 
 **Response**
@@ -64,13 +64,13 @@ Returns a single show.
 
 ---
 
-### `GET /shows/{date}`
+### `GET /shows?date=`
 
 Returns a list of show results. Some dates have multiple shows (Early/Late shows).
 
 | Example | Description |
 |---|---|
-| `curl http://localhost:8080/shows/1968-06-14` | Search by date. YYYY-MM-DD |
+| `curl http://localhost:8080/shows?date=1968-06-14` | Search by date. YYYY-MM-DD format. |
 
 
 **Response**
