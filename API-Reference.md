@@ -34,7 +34,7 @@ Note: this is a summary shape - no `sets` included. Fetch the individual show by
 
 ---
 
-### `GET /shows?id=`
+#### `GET /shows?id=`
 
 Returns a single show.
 | Example | Behavior |
@@ -85,7 +85,7 @@ Returns a single show.
 
 ---
 
-### `GET /shows?date=`
+#### `GET /shows?date=`
 
 Returns a list of show results. Some dates have multiple shows (Early/Late shows).
 
@@ -259,7 +259,7 @@ curl localhost:8080/shows?song=werewolves
 
 ---
 
-### `GET /shows?set_name=`
+#### `GET /shows?set_name=`
 
 ```bash
 curl localhost:8080/shows?set_name=acoustic
