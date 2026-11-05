@@ -22,7 +22,7 @@ Response shape depends on the endpoint - a single-resource lookup returns an obj
 ## Example Single Show Request
 
 ```bash
-curl localhost:8080/shows/756
+curl localhost:8080/shows?id=756
 ```
 
 **Example Response**
