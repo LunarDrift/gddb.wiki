@@ -17,7 +17,7 @@ joined with `>`. `footnotes` is keyed by marker when present, empty object other
 
 Returns a filtered list of shows.
 Note: this is a summary shape - no `sets` included. Fetch the individual show by
-its ID (`GET /shows/{id}`) or exact date (`GET /shows?date=1970-04-20`) for
+its ID (`GET /shows?id=123`) or exact date (`GET /shows?date=1970-04-20`) for
 the full setlist.
 
 | Parameter                 | Type   | Description                                                                                               | Example                                            |
