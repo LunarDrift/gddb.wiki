@@ -8,7 +8,8 @@
 
 - All endpoints are `GET` only - this API is read-only.
 - No authentication is required.
-- Query parameters are used for filtering and sorting collection endpoints (`/shows`, `/songs`); path parameters are used for looking up a single resource (`/shows/{id}`, `/shows/{date}`, `/songs/{name}`).
+- Query parameters are used for filtering and sorting collection endpoints (`/shows`, `/songs`)
+- Path parameters are used for looking up a single resource (`/shows/random`, `/songs/{name}`).
 
 ## Responses
 
@@ -17,7 +18,9 @@
 - A resource that can't be found returns `404 Not Found`.
 - Malformed or unsupported query parameters return `400 Bad Request`.
 
-Response shape depends on the endpoint - a single-resource lookup returns an object, a collection endpoint returns an array. See the [API Reference](API-Reference) for the exact shape of each.
+Response shape depends on the endpoint - a single-resource lookup returns an object,
+a collection endpoint returns an array. See the [API Reference](API-Reference) for
+the exact shape of each.
 
 ## Example Single Show Request
 
@@ -25,7 +28,7 @@ Response shape depends on the endpoint - a single-resource lookup returns an obj
 curl localhost:8080/shows?id=756
 ```
 
-**Example Response**
+**Example Response**:
 
 ```json
 {
@@ -38,10 +41,7 @@ curl localhost:8080/shows?id=756
   "sets": [
     {
       "set_name": "set_1",
-      "songs": [
-        "Dancing In The Street",
-        "Dupree's Diamond Blues"
-      ]
+      "songs": ["Dancing In The Street", "Dupree's Diamond Blues"]
     }
   ],
   "footnotes": {}
@@ -54,7 +54,7 @@ curl localhost:8080/shows?id=756
 curl localhost:8080/shows?song=althea
 ```
 
-**Example Response**
+**Example Response**:
 
 ```json
 {
@@ -92,4 +92,5 @@ curl localhost:8080/shows?song=althea
 
 ## Where to Go Next
 
-See the [API Reference](API-Reference) for the full list of endpoints, query parameters, and example `curl` calls.
+See the [API Reference](API-Reference) for the full list of endpoints, query
+parameters, and example `curl` calls.

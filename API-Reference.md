@@ -1,49 +1,50 @@
 # deadabase API Reference
 
-~~**Base URL**: https://deadabase.onrender.com~~
+~~**Base URL**: <https://deadabase.onrender.com>~~
 
-~~Replace the example `localhost:8080` with the base URL~~ unless you've cloned the repo and are hosting the API server locally.
+~~Replace the example `localhost:8080` with the base URL~~ unless you've cloned
+the repo and are hosting the API server locally.
 
 Only available via local hosting, sorry!
 
 All endpoints return JSON and respond to `GET` requests only.
-Songs that segue into each other within a set are represented as a single string joined with ` > `. `footnotes` is keyed by marker when present, empty object otherwise. 
+Songs that segue into each other within a set are represented as a single string
+joined with `>`. `footnotes` is keyed by marker when present, empty object otherwise.
 
 ---
 
 ## Shows
 
-### `GET /shows`
-
 Returns a filtered list of shows.
-Note: this is a summary shape - no `sets` included. Fetch the individual show by its ID (`GET /shows/{id}`) for the full setlist.
+Note: this is a summary shape - no `sets` included. Fetch the individual show by
+its ID (`GET /shows/{id}`) or exact date (`GET /shows?date=1970-04-20`) for
+the full setlist.
 
-| Parameter | Type | Description | Example |
-|---|---|---|---|
-| `id` | int | Get single show details by its ID | `/shows?id=756` |
-| `date` | string | Get show details by exact date (YYYY-MM-DD) | `/shows?date=1970-06-24` |
-| `start_date` / `end_date` | string | Shows within a date range | `/shows/start_date=1970-01-01&end_date=1970-01-31` |
-| `song` | string | Shows where this song was played | `/shows/song=althea` |
-| `set_name` | string | Shows containing a given set (e.g. acoustic, encore) | `/shows/set_name=acoustic` |
-| `venue` | string | Shows at a venue matching this name | `venue=fillmore` |
-| `has_notes` | bool | Shows that have notes attached | `/shows/has_notes=true` `/shows/has_notes=false` |
-| `notes` | string | Shows that include the given query in their show notes | `/shows/notes=benefit` |
-| `year` | int | Shows from a given year | `/shows/year=1973` |
-| `location` | string | Shows in a given state or country. States should be standard 2 letter abbreviations. **Case-insensitive** | `/shows/location=NY`  `/shows/location=england`|
-| `city` | string | Shows from a given city | `/shows/city=reno` |
+| Parameter                 | Type   | Description                                                                                               | Example                                            |
+| ------------------------- | ------ | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `id`                      | int    | Get single show details by its ID.                                                                        | `/shows?id=756`                                    |
+| `date`                    | string | Get show details by exact date. (YYYY-MM-DD)                                                              | `/shows?date=1970-06-24`                           |
+| `start_date` / `end_date` | string | Shows within a date range.                                                                                | `/shows/start_date=1970-01-01&end_date=1970-01-31` |
+| `song`                    | string | Shows where this song was played.                                                                         | `/shows/song=althea`                               |
+| `set_name`                | string | Shows containing a given set. (e.g. acoustic, encore)                                                     | `/shows/set_name=acoustic`                         |
+| `venue`                   | string | Shows at a venue matching this name.                                                                      | `venue=fillmore`                                   |
+| `has_notes`               | bool   | Shows that have notes attached.                                                                           | `/shows/has_notes=true` `/shows/has_notes=false`   |
+| `notes`                   | string | Shows that include the given query in their show notes.                                                   | `/shows/notes=benefit`                             |
+| `year` / `month` / `day`  | int    | Shows filtered by date parts. Can search using any combination of the 3 parameters.                       | `/shows?year=1973&month=&day=`                     |
+| `location`                | string | Shows in a given state or country. States should be standard 2 letter abbreviations. **Case-insensitive** | `/shows/location=NY` `/shows/location=england`     |
+| `city`                    | string | Shows from a given city.                                                                                  | `/shows/city=reno`                                 |
 
 ---
 
-#### `GET /shows`
-Returns a paginated list of all available shows.
+### `GET /shows`
 
-**Example**
+Returns a paginated list of all available shows.
 
 ```bash
 curl localhost:8080/shows
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -97,17 +98,15 @@ curl localhost:8080/shows
 
 ---
 
-#### `GET /shows?id=`
+### `GET /shows?id=`
 
-Returns a details for a single show.
-
-**Example**
+Returns details for a single show and setlist if available.
 
 ```bash
 curl localhost:8080/shows?id=756
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -139,9 +138,7 @@ curl localhost:8080/shows?id=756
     },
     {
       "set_name": "encore",
-      "songs": [
-        "(I Can't Get No) Satisfaction > It's All Over Now, Baby Blue"
-      ]
+      "songs": ["(I Can't Get No) Satisfaction > It's All Over Now, Baby Blue"]
     }
   ],
   "footnotes": {}
@@ -150,17 +147,15 @@ curl localhost:8080/shows?id=756
 
 ---
 
-#### `GET /shows?date=`
+### `GET /shows?date=`
 
 Returns a list of show details. Some dates have multiple shows (Early/Late shows).
-
-**Example**
 
 ```bash
 curl http://localhost:8080/shows?date=1968-06-14
 ```
 
-**Response**
+**Response**:
 
 ```json
 [
@@ -205,17 +200,15 @@ curl http://localhost:8080/shows?date=1968-06-14
 
 ---
 
-#### `GET /shows?start_date=&end_date=`
+### `GET /shows?start_date=&end_date=`
 
 Returns a list of shows between the `start_date` and `end_date`.
-
-**Example**
 
 ```bash
 curl localhost:8080/shows?start_date=1970-01-01&end_date=1970-12-31
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -269,17 +262,17 @@ curl localhost:8080/shows?start_date=1970-01-01&end_date=1970-12-31
 
 ---
 
-#### `GET /shows?song=`
+### `GET /shows?song=`
 
-Returns a list of shows where a certain song was played. Partial word-matches - i.e. searching 'werewolves' will return results for the song 'Werewolves of London'.
-
-**Example**
+Returns a list of shows where a certain song was played.
+Fuzzy finding - i.e. searching `werewolves` will return results
+for the song `Werewolves of London`.
 
 ```bash
 curl localhost:8080/shows?song=werewolves
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -333,17 +326,22 @@ curl localhost:8080/shows?song=werewolves
 
 ---
 
-#### `GET /shows?set_name=`
+### `GET /shows?set_name=`
 
-Returns a list of shows where a specific set was played. Valid `set_names` are: `set_1`, `set_2`, `set_3`, `encore`, `acoustic`, `electric`, `acoustic_1`, `acoustic_2`.
+Returns a list of shows where a specific set was played. Valid `set_names` are:
 
-**Example**
+- `set_1`
+- `set_2`
+- `set_3`
+- `encore`
+- `acoustic`
+- `electric`
 
 ```bash
 curl localhost:8080/shows?set_name=acoustic
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -397,17 +395,17 @@ curl localhost:8080/shows?set_name=acoustic
 
 ---
 
-#### `GET /shows?venue=`
+### `GET /shows?venue=`
 
-Returns a list of shows played at a specific venue. Partial word-matching. I.e. searching 'creek' will return results for the venue 'Deer Creek Music Center'.
-
-**Example**
+Returns a list of shows played at a specific venue.
+Fuzzy finding. I.e. searching `creek` will return results for
+the venue `Deer Creek Music Center`.
 
 ```bash
 curl localhost:8080/shows?venue=creek
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -461,17 +459,15 @@ curl localhost:8080/shows?venue=creek
 
 ---
 
-#### `GET /shows?has_notes=`
+### `GET /shows?has_notes=`
 
 Returns a list of shows based on whether they include show notes.
-
-**Example**
 
 ```bash
 curl localhost:8080/shows?has_notes=true
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -525,17 +521,16 @@ curl localhost:8080/shows?has_notes=true
 
 ---
 
-#### `/GET /shows?notes=`
+### `/GET /shows?notes=`
 
-Returns a list of shows filtered by whether the query is included in the notes. Partial-word matching.
-
-**Example**
+Returns a list of shows filtered by whether the query is included in the notes.
+Fuzzy finding.
 
 ```bash
 curl localhost:8080/shows?notes=benefit
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -589,17 +584,16 @@ curl localhost:8080/shows?notes=benefit
 
 ---
 
-#### `/GET /shows?year=&month=&day=`
+### `/GET /shows?year=&month=&day=`
 
-Returns a list of shows filtered by date parts. Ex. every show played in January 1968.
-
-**Example**
+Returns a list of shows filtered by date parts.
+I.e. "every show played in January 1968."
 
 ```bash
 curl localhost:8080/shows?year=1968&month=1&day
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -653,17 +647,16 @@ curl localhost:8080/shows?year=1968&month=1&day
 
 ---
 
-#### `GET /shows?location=`
+### `GET /shows?location=`
 
-Returns a list of shows filtered by location (State/Country). Case-insensitive. Use 2-letter state abbreviations.
-
-**Example**
+Returns a list of shows filtered by location (State/Country). Case-insensitive.
+Use 2-letter state abbreviations. See a list of all valid locations at `/references/locations`.
 
 ```bash
 curl localhost:8080/shows?location=CA
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -717,17 +710,17 @@ curl localhost:8080/shows?location=CA
 
 ---
 
-#### `GET /shows?year=&location=`
+### `GET /shows?year=&location=`
 
-Returns a list of shows filtered by year and location (State/Country). States use 2-letter abbreviations.
-
-**Example**
+Returns a list of shows filtered by year and location (State/Country).
+States use 2-letter abbreviations. See a list of all valid locations at
+`/references/locations`.
 
 ```bash
 curl localhost:8080/shows?year=1972&location=denmark
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -765,17 +758,16 @@ curl localhost:8080/shows?year=1972&location=denmark
 
 ---
 
-#### `GET /shows?city=`
+### `GET /shows?city=`
 
-Returns a list of shows filtered by city.
-
-**Example**
+Returns a list of shows filtered by city. See a list of all valid
+cities at `/references/cities`.
 
 ```bash
 curl localhost:8080/city=springfield
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -833,13 +825,11 @@ curl localhost:8080/city=springfield
 
 Returns a random single show object.
 
-**Example**
-
 ```bash
 curl http://localhost:8080/shows/random
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -879,13 +869,11 @@ curl http://localhost:8080/shows/random
 
 Returns stats for a single song.
 
-**Example**
-
 ```bash
 curl localhost:8080/songs/althea
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -897,27 +885,26 @@ curl localhost:8080/songs/althea
 
 ---
 
-### `GET /songs`
+## `GET /songs`
 
-Returns a filtered/sorted list of songs. Query parameters split into **filters** (narrow the result set) and **directives** (change how results are sorted).
-
-| Parameter | Kind | Description | Example |
-|---|---|---|---|
-| `sort` | directive | Sort order for results (e.g. `most_played`) | `sort=most_played` |
-| `set_name` | filter | Restrict to songs played within a given set (set_1, set_2, set_3, encore, acoustic, electric) | `set_name=encore` |
-| `venue` | filter | Songs played at a given venue | `venue=dream` |
-| `played_lt` | filter | Songs played fewer than N times | `played_lt=30` |
-
+| Parameter   | Description                                                                                   | Example                                   |
+| ----------- | --------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `sort`      | Sort order for results (e.g. `most_played`)                                                   | `/songs?sort=most_played`                 |
+| `set_name`  | Restrict to songs played within a given set (set_1, set_2, set_3, encore, acoustic, electric) | `/songs?sort=most_played&set_name=encore` |
+| `venue`     | Songs played at a given venue                                                                 | `/songs?venue=dream`                      |
+| `played_lt` | Songs played fewer than N times                                                               | `/songs?played_lt=30`                     |
 
 ---
 
-#### `GET /songs?sort=most_played`
+### `GET /songs?sort=most_played`
+
+Returns a list of all songs sorted by number of times played.
 
 ```bash
 curl localhost:8080/songs?sort=most_played
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -951,13 +938,23 @@ curl localhost:8080/songs?sort=most_played
 
 ---
 
-#### `GET /songs?sort=most_played&set_name=encore`
+### `GET /songs?sort=most_played&set_name=`
+
+Returns a filtered list of the most played songs in the given set name.
+Valid set names are:
+
+- `set_1`
+- `set_2`
+- `set_3`
+- `encore`
+- `acoustic`
+- `electric`
 
 ```bash
 curl localhost:8080/songs?sort=most_played&set_name=encore
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -991,13 +988,16 @@ curl localhost:8080/songs?sort=most_played&set_name=encore
 
 ---
 
-#### `GET /songs?venue=dream`
+### `GET /songs?venue=`
+
+Returns a filtered list of songs that were played at a specific venue.
+Fuzzy finding works - `creek` will show results for `Deer Creek Music Center`.
 
 ```bash
 curl localhost:8080/songs?venue=creek
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -1041,13 +1041,15 @@ curl localhost:8080/songs?venue=creek
 
 ---
 
-#### `GET /songs?played_lt=30`
+### `GET /songs?played_lt=`
+
+Returns a filtered list of songs that were played less than the given query.
 
 ```bash
 curl localhost:8080/songs?played_lt=30
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -1083,17 +1085,25 @@ curl localhost:8080/songs?played_lt=30
 
 ## Stats
 
-| Endpoint | Description |
-|---|---|
-| `GET /stats/songs-per-city` | Returns unique song counts grouped by city |
+| Endpoint                    | Description                                                      |
+| --------------------------- | ---------------------------------------------------------------- |
+| `GET /stats/songs-per-city` | Returns unique song counts grouped by city                       |
+| `GET /stats/songs`          | Returns a list of all individual songs and times played/set      |
+| `GET /stats/venues`         | Returns a list of all venue locations and number of shows played |
 
-**Example**
+---
+
+### `/stats/songs-per-city`
+
+Returns a list of cities and the number of unique songs, including
+all `song > song > ...` variations, played there. I.e. `Truckin'` and
+`Truckin' > The Other One` counts as 2 unique songs.
 
 ```bash
 curl localhost:8080/stats/songs-per-city
 ```
 
-**Response**
+**Response**:
 
 ```json
 {
@@ -1128,4 +1138,97 @@ curl localhost:8080/stats/songs-per-city
     }
   ]
 }
+```
+
+---
+
+### `/stats/songs`
+
+Returns a list of all songs and the number of times the song was played per set.
+
+```bash
+curl localhost:8080/stats/songs
+```
+
+**Response**:
+
+```json
+[
+  {
+    "title": "(I Can't Get No) Satisfaction",
+    "times_played": 31,
+    "first_played": "1980-11-26T00:00:00Z",
+    "last_played": "1994-08-01T00:00:00Z",
+    "set_1": 0,
+    "set_2_3": 4,
+    "encore": 27,
+    "acoustic": 0,
+    "electric": 0
+  },
+  {
+    "title": "(I'm A) Road Runner",
+    "times_played": 2,
+    "first_played": "1986-03-21T00:00:00Z",
+    "last_played": "1986-03-31T00:00:00Z",
+    "set_1": 2,
+    "set_2_3": 0,
+    "encore": 0,
+    "acoustic": 0,
+    "electric": 0
+  },
+  {
+    "title": "A Voice From On High",
+    "times_played": 4,
+    "first_played": "1970-05-15T00:00:00Z",
+    "last_played": "1970-08-05T00:00:00Z",
+    "set_1": 0,
+    "set_2_3": 0,
+    "encore": 0,
+    "acoustic": 4,
+    "electric": 0
+  },
+  etc...
+]
+```
+
+---
+
+### `/stats/venues`
+
+Returns a list of all venues and the number of shows played at each venue.
+
+```bash
+curl localhost:8080/stats/venues
+```
+
+**Response**:
+
+```json
+[
+  {
+    "city": "Anchorage",
+    "location": "AK",
+    "venue": "West High Auditorium",
+    "shows_played": 3
+  },
+  {
+    "city": "Birmingham",
+    "location": "AL",
+    "venue": "Birmingham-Jefferson Civic Center Coliseum",
+    "shows_played": 2
+  },
+  {
+    "city": "Birmingham",
+    "location": "AL",
+    "venue": "Boutwell Auditorium",
+    "shows_played": 2
+  },
+  {
+    "city": "Tuscaloosa",
+    "location": "AL",
+    "venue": "Memorial Coliseum, University Of Alabama",
+    "shows_played": 1
+  },
+  etc...
+]
 ```
