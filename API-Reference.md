@@ -1,11 +1,6 @@
 # deadabase API Reference
 
-~~**Base URL**: <https://deadabase.onrender.com>~~
-
-~~Replace the example `localhost:8080` with the base URL~~ unless you've cloned
-the repo and are hosting the API server locally.
-
-Only available via local hosting, sorry!
+**Base URL**: <https://api.deadabase.net>
 
 All endpoints return JSON and respond to `GET` requests only.
 Songs that segue into each other within a set are represented as a single string
@@ -41,7 +36,7 @@ the full setlist.
 Returns a paginated list of all available shows.
 
 ```bash
-curl localhost:8080/shows
+curl api.deadabase.net/shows
 ```
 
 **Response**:
@@ -103,7 +98,7 @@ curl localhost:8080/shows
 Returns details for a single show and setlist if available.
 
 ```bash
-curl localhost:8080/shows?id=756
+curl api.deadabase.net/shows?id=756
 ```
 
 **Response**:
@@ -152,7 +147,7 @@ curl localhost:8080/shows?id=756
 Returns a list of show details. Some dates have multiple shows (Early/Late shows).
 
 ```bash
-curl http://localhost:8080/shows?date=1968-06-14
+curl http://api.deadabase.net/shows?date=1968-06-14
 ```
 
 **Response**:
@@ -205,7 +200,7 @@ curl http://localhost:8080/shows?date=1968-06-14
 Returns a list of shows between the `start_date` and `end_date`.
 
 ```bash
-curl localhost:8080/shows?start_date=1970-01-01&end_date=1970-12-31
+curl api.deadabase.net/shows?start_date=1970-01-01&end_date=1970-12-31
 ```
 
 **Response**:
@@ -269,7 +264,7 @@ Fuzzy finding - i.e. searching `werewolves` will return results
 for the song `Werewolves of London`.
 
 ```bash
-curl localhost:8080/shows?song=werewolves
+curl api.deadabase.net/shows?song=werewolves
 ```
 
 **Response**:
@@ -338,7 +333,7 @@ Returns a list of shows where a specific set was played. Valid `set_names` are:
 - `electric`
 
 ```bash
-curl localhost:8080/shows?set_name=acoustic
+curl api.deadabase.net/shows?set_name=acoustic
 ```
 
 **Response**:
@@ -402,7 +397,7 @@ Fuzzy finding. I.e. searching `creek` will return results for
 the venue `Deer Creek Music Center`.
 
 ```bash
-curl localhost:8080/shows?venue=creek
+curl api.deadabase.net/shows?venue=creek
 ```
 
 **Response**:
@@ -464,7 +459,7 @@ curl localhost:8080/shows?venue=creek
 Returns a list of shows based on whether they include show notes.
 
 ```bash
-curl localhost:8080/shows?has_notes=true
+curl api.deadabase.net/shows?has_notes=true
 ```
 
 **Response**:
@@ -527,7 +522,7 @@ Returns a list of shows filtered by whether the query is included in the notes.
 Fuzzy finding.
 
 ```bash
-curl localhost:8080/shows?notes=benefit
+curl api.deadabase.net/shows?notes=benefit
 ```
 
 **Response**:
@@ -590,7 +585,7 @@ Returns a list of shows filtered by date parts.
 I.e. "every show played in January 1968."
 
 ```bash
-curl localhost:8080/shows?year=1968&month=1&day
+curl api.deadabase.net/shows?year=1968&month=1&day
 ```
 
 **Response**:
@@ -653,7 +648,7 @@ Returns a list of shows filtered by location (State/Country). Case-insensitive.
 Use 2-letter state abbreviations. See a list of all valid locations at `/references/locations`.
 
 ```bash
-curl localhost:8080/shows?location=CA
+curl api.deadabase.net/shows?location=CA
 ```
 
 **Response**:
@@ -717,7 +712,7 @@ States use 2-letter abbreviations. See a list of all valid locations at
 `/references/locations`.
 
 ```bash
-curl localhost:8080/shows?year=1972&location=denmark
+curl api.deadabase.net/shows?year=1972&location=denmark
 ```
 
 **Response**:
@@ -764,7 +759,7 @@ Returns a list of shows filtered by city. See a list of all valid
 cities at `/references/cities`.
 
 ```bash
-curl localhost:8080/city=springfield
+curl api.deadabase.net/city=springfield
 ```
 
 **Response**:
@@ -826,7 +821,7 @@ curl localhost:8080/city=springfield
 Returns a random single show object.
 
 ```bash
-curl http://localhost:8080/shows/random
+curl http://api.deadabase.net/shows/random
 ```
 
 **Response**:
@@ -870,7 +865,7 @@ curl http://localhost:8080/shows/random
 Returns stats for a single song.
 
 ```bash
-curl localhost:8080/songs/althea
+curl api.deadabase.net/songs/althea
 ```
 
 **Response**:
@@ -901,7 +896,7 @@ curl localhost:8080/songs/althea
 Returns a list of all songs sorted by number of times played.
 
 ```bash
-curl localhost:8080/songs?sort=most_played
+curl api.deadabase.net/songs?sort=most_played
 ```
 
 **Response**:
@@ -951,7 +946,7 @@ Valid set names are:
 - `electric`
 
 ```bash
-curl localhost:8080/songs?sort=most_played&set_name=encore
+curl api.deadabase.net/songs?sort=most_played&set_name=encore
 ```
 
 **Response**:
@@ -994,7 +989,7 @@ Returns a filtered list of songs that were played at a specific venue.
 Fuzzy finding works - `creek` will show results for `Deer Creek Music Center`.
 
 ```bash
-curl localhost:8080/songs?venue=creek
+curl api.deadabase.net/songs?venue=creek
 ```
 
 **Response**:
@@ -1046,7 +1041,7 @@ curl localhost:8080/songs?venue=creek
 Returns a filtered list of songs that were played less than the given query.
 
 ```bash
-curl localhost:8080/songs?played_lt=30
+curl api.deadabase.net/songs?played_lt=30
 ```
 
 **Response**:
@@ -1100,7 +1095,7 @@ all `song > song > ...` variations, played there. I.e. `Truckin'` and
 `Truckin' > The Other One` counts as 2 unique songs.
 
 ```bash
-curl localhost:8080/stats/songs-per-city
+curl api.deadabase.net/stats/songs-per-city
 ```
 
 **Response**:
@@ -1147,7 +1142,7 @@ curl localhost:8080/stats/songs-per-city
 Returns a list of all songs and the number of times the song was played per set.
 
 ```bash
-curl localhost:8080/stats/songs
+curl api.deadabase.net/stats/songs
 ```
 
 **Response**:
@@ -1198,7 +1193,7 @@ curl localhost:8080/stats/songs
 Returns a list of all venues and the number of shows played at each venue.
 
 ```bash
-curl localhost:8080/stats/venues
+curl api.deadabase.net/stats/venues
 ```
 
 **Response**:

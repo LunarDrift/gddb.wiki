@@ -25,7 +25,7 @@ the exact shape of each.
 ## Example Single Show Request
 
 ```bash
-curl localhost:8080/shows?id=756
+curl api.deadabase.net/shows?id=756
 ```
 
 **Example Response**:
@@ -51,7 +51,7 @@ curl localhost:8080/shows?id=756
 ## Example Paginated Request
 
 ```bash
-curl localhost:8080/shows?song=althea
+curl api.deadabase.net/shows?song=althea
 ```
 
 **Example Response**:
